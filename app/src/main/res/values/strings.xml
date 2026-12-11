@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prayer Reminder</string>
+
+    <!-- Prayers -->
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="prayer_jumuah">Jumu’ah</string>
+
+    <!-- Reminder modes -->
+    <string name="mode_ring_vibrate">Ring + vibrate</string>
+    <string name="mode_ring">Ring only</string>
+    <string name="mode_vibrate">Vibrate only</string>
+    <string name="mode_silent">Silent (notification only)</string>
+    <string name="mode_short_ring_vibrate">Both</string>
+    <string name="mode_short_ring">Ring</string>
+    <string name="mode_short_vibrate">Vibrate</string>
+    <string name="mode_short_silent">Silent</string>
+    <string name="reminder_off">Off</string>
+
+    <!-- Tones and vibration -->
+    <string name="tone_soft_chime">Soft chime</string>
+    <string name="tone_crystal_bell">Crystal bell</string>
+    <string name="tone_gentle_harp">Gentle harp</string>
+    <string name="tone_morning_dew">Morning dew</string>
+    <string name="vib_short">Short</string>
+    <string name="vib_double">Double</string>
+    <string name="vib_long">Long</string>
+    <string name="vib_gentle_wave">Gentle wave</string>
+
+    <!-- Calculation methods -->
+    <string name="method_algeria">Algeria (Ministry of Religious Affairs)</string>
+    <string name="method_algeria_desc">Fajr 18°, Isha 17°, standard Asr</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_mwl_desc">Fajr 18°, Isha 17°</string>
+    <string name="method_umm_al_qura">Umm al-Qura (Makkah)</string>
+    <string name="method_umm_al_qura_desc">Fajr 18.5°, Isha 90 min after Maghrib</string>
+    <string name="method_egyptian">Egyptian General Authority</string>
+    <string name="method_egyptian_desc">Fajr 19.5°, Isha 17.5°</string>
+
+    <!-- Theme and language -->
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="lang_system">System default</string>
+    <string name="lang_ar" translatable="false">العربية</string>
+    <string name="lang_fr" translatable="false">Français</string>
+    <string name="lang_en" translatable="false">English</string>
+
+    <string-array name="hijri_months">
+        <item>Muharram</item>
+        <item>Safar</item>
+        <item>Rabi’ al-Awwal</item>
+        <item>Rabi’ al-Thani</item>
+        <item>Jumada al-Ula</item>
+        <item>Jumada al-Akhirah</item>
+        <item>Rajab</item>
+        <item>Sha’ban</item>
+        <item>Ramadan</item>
+        <item>Shawwal</item>
+        <item>Dhu al-Qi’dah</item>
+        <item>Dhu al-Hijjah</item>
+    </string-array>
+    <string name="hijri_date_format">%1$s %2$s %3$s AH</string>
+
+    <!-- Home -->
+    <string name="home_next_prayer">Next prayer</string>
+    <string name="home_today">Today</string>
+    <string name="home_countdown_cd">%1$s in %2$s hours %3$s minutes</string>
+    <string name="home_mode_cd">%1$s reminder: %2$s. Double-tap to change.</string>
+    <string name="home_row_cd">%1$s at %2$s</string>
+    <string name="home_open_settings_cd">Reminder settings for %1$s</string>
+    <string name="home_timetable">Monthly timetable</string>
+    <string name="home_qibla">Qibla</string>
+    <string name="home_settings">Settings</string>
+    <string name="home_reliability_banner">Reminders may arrive late: some permissions are missing.</string>
+    <string name="home_reliability_fix">Fix</string>
+    <string name="home_mode_changed">%1$s: %2$s</string>
+
+    <!-- Prayer settings sheet -->
+    <string name="sheet_enabled">Remind me</string>
+    <string name="sheet_mode">Reminder mode</string>
+    <string name="sheet_tone">Ring tone</string>
+    <string name="sheet_volume_hint">Volume follows your phone’s alarm volume.</string>
+    <string name="sheet_vibration">Vibration pattern</string>
+    <string name="sheet_preview_cd">Preview %1$s</string>
+    <string name="sheet_pre">Pre-reminder</string>
+    <string name="sheet_pre_minutes">%1$s min before</string>
+    <string name="sheet_pre_mode">Pre-reminder mode</string>
+    <string name="sheet_adjust">Time adjustment</string>
+    <string name="sheet_adjust_value">%1$s min</string>
+    <string name="sheet_adjust_hint">Use this if your mosque’s timetable differs by a minute or two.</string>
+    <string name="sheet_adjust_decrease">One minute earlier</string>
+    <string name="sheet_adjust_increase">One minute later</string>
+    <string name="sheet_calculated">Calculated time: %1$s</string>
+    <string name="sheet_done">Done</string>
+
+    <!-- Timetable -->
+    <string name="timetable_title">Monthly timetable</string>
+    <string name="timetable_day">Day</string>
+    <string name="timetable_prev_month">Previous month</string>
+    <string name="timetable_next_month">Next month</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="section_location">Location &amp; calculation</string>
+    <string name="settings_location">Location</string>
+    <string name="settings_method">Calculation method</string>
+    <string name="section_reminders">Reminders</string>
+    <string name="settings_friday">Silent on Friday morning</string>
+    <string name="settings_friday_desc">Until Jumu’ah, reminders only show a notification.</string>
+    <string name="settings_snooze">Snooze button</string>
+    <string name="settings_snooze_desc">Adds “Snooze %1$s min” to each reminder.</string>
+    <string name="settings_override_dnd">Override Do Not Disturb</string>
+    <string name="settings_override_dnd_desc">When on, reminders still ring and vibrate during Do Not Disturb, through the alarm channel. When off, reminders during Do Not Disturb only show a silent notification. Requires Do Not Disturb access.</string>
+    <string name="settings_dnd_access_needed">Do Not Disturb access is required. Tap to grant it.</string>
+    <string name="section_display">Display</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_dynamic">Dynamic colors</string>
+    <string name="settings_dynamic_desc">Use colors from your wallpaper (Android 12+).</string>
+    <string name="settings_arabic_digits">Arabic-Indic digits</string>
+    <string name="settings_arabic_digits_desc">Show numbers as ١٢:٣٠</string>
+    <string name="settings_hijri_offset">Hijri date adjustment</string>
+    <string name="settings_hijri_offset_value">%1$s day(s)</string>
+    <string name="section_reliability">Reliability</string>
+    <string name="settings_reliability">Make reminders reliable</string>
+    <string name="settings_reliability_desc">Permissions and battery checklist</string>
+    <string name="section_about">About</string>
+    <string name="settings_about">About this app</string>
+    <string name="about_text">Prayer times are calculated on your phone (no internet, no account). Reminders use short, soft tones or vibration only, never an adhan. Fonts: Inter and IBM Plex Sans Arabic (SIL Open Font License). Prayer time astronomy: Adhan library by Batoul Apps (MIT).</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="back">Back</string>
+
+    <!-- Location picker -->
+    <string name="location_title">Choose your city</string>
+    <string name="location_use_gps">Use my current location</string>
+    <string name="location_gps_locating">Locating…</string>
+    <string name="location_gps_failed">Couldn’t get your location. Check that location is on, or pick a city.</string>
+    <string name="location_gps_denied">Location permission was denied. You can still pick a city from the list.</string>
+    <string name="location_gps_label">My location (%1$s, %2$s)</string>
+    <string name="location_selected_cd">%1$s, selected</string>
+
+    <!-- Onboarding -->
+    <string name="onb_welcome_title">Assalamu alaikum</string>
+    <string name="onb_welcome_body">Gentle reminders for each prayer: a soft ring or a vibration, never an adhan. Prayer times are calculated on your phone and work fully offline.</string>
+    <string name="onb_location_title">Your location</string>
+    <string name="onb_location_body">Prayer times are calculated for this place. Aïn Bessem is selected by default.</string>
+    <string name="onb_change">Change</string>
+    <string name="onb_permissions_title">Allow reminders</string>
+    <string name="onb_permissions_body">For reminders to arrive at the exact minute, even when the phone is asleep, allow the following.</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_start">Start</string>
+    <string name="onb_step">Step %1$s of %2$s</string>
+
+    <!-- Permissions / reliability -->
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_desc">Needed to show prayer reminders.</string>
+    <string name="perm_exact">Exact alarms</string>
+    <string name="perm_exact_desc">Lets reminders fire at the exact minute instead of being batched by Android.</string>
+    <string name="perm_battery">Unrestricted battery</string>
+    <string name="perm_battery_desc">Find this app in the list and choose “Don’t optimize” / “Unrestricted” so Android doesn’t delay reminders while the phone sleeps.</string>
+    <string name="perm_dnd">Do Not Disturb access</string>
+    <string name="perm_dnd_desc">Only needed if you turn on “Override Do Not Disturb”.</string>
+    <string name="perm_autostart">Autostart and background activity</string>
+    <string name="perm_autostart_desc">Some phone makers block apps from starting in the background. Open the manufacturer’s settings and allow this app.</string>
+    <string name="perm_allow">Allow</string>
+    <string name="perm_open">Open settings</string>
+    <string name="perm_granted">Allowed</string>
+    <string name="perm_not_granted">Not allowed</string>
+    <string name="reliability_title">Make reminders reliable</string>
+    <string name="reliability_intro">Android and some phone makers stop apps in the background to save battery. Go through this checklist once, then send yourself a test reminder.</string>
+    <string name="reliability_test">Send a test reminder in 1 minute</string>
+    <string name="reliability_test_scheduled">Test reminder scheduled for %1$s. You can lock your phone now.</string>
+    <string name="reliability_next">Next reminder: %1$s at %2$s</string>
+    <string name="reliability_next_pre">Next reminder: %1$s, %2$s min before, at %3$s</string>
+    <string name="reliability_none">No reminder scheduled: all reminders are off.</string>
+    <string name="reliability_oem_title">Tips for your phone</string>
+    <string name="oem_xiaomi">Xiaomi / Redmi / POCO: Settings › Apps › Manage apps › Prayer Reminder › turn on Autostart, then Battery saver › No restrictions.</string>
+    <string name="oem_huawei">Huawei / Honor: Settings › Battery › App launch › Prayer Reminder › Manage manually, and enable Auto-launch, Secondary launch and Run in background.</string>
+    <string name="oem_samsung">Samsung: Settings › Battery › Background usage limits › remove the app from “Sleeping apps” and add it to “Never sleeping apps”.</string>
+    <string name="oem_oppo">OPPO / realme / OnePlus: Settings › Battery › the app › allow background activity and auto-launch.</string>
+    <string name="oem_vivo">vivo / iQOO: Settings › Battery › Background power consumption management › allow the app.</string>
+    <string name="oem_generic">Other phones: make sure the app is not restricted in the battery settings.</string>
+
+    <!-- Notifications -->
+    <string name="channel_group">Prayer reminders</string>
+    <string name="channel_ring_vibrate">Ring and vibrate</string>
+    <string name="channel_ring">Ring</string>
+    <string name="channel_vibrate">Vibrate</string>
+    <string name="channel_silent">Silent</string>
+    <string name="channel_dnd_suffix">%1$s (through Do Not Disturb)</string>
+    <string name="channel_desc">Prayer reminders using this alert style. The tone and pattern you choose in the app are played by the app itself.</string>
+    <string name="notif_main_title">%1$s</string>
+    <string name="notif_main_body">It’s time for %1$s · %2$s</string>
+    <string name="notif_pre_title">%1$s in %2$s min</string>
+    <string name="notif_pre_body">%1$s at %2$s</string>
+    <string name="notif_snooze">Snooze %1$s min</string>
+    <string name="notif_dismiss">Dismiss</string>
+    <string name="notif_silenced_dnd">Silent because Do Not Disturb is on.</string>
+    <string name="notif_silenced_friday">Silent until Jumu’ah.</string>
+    <string name="notif_test_title">Test reminder</string>
+    <string name="notif_test_body">If you heard or felt this, your reminders work.</string>
+
+    <!-- Qibla -->
+    <string name="qibla_title">Qibla direction</string>
+    <string name="qibla_bearing">%1$s° from north</string>
+    <string name="qibla_distance">%1$s km to Makkah</string>
+    <string name="qibla_calibrate">The compass needs calibration: move your phone in a figure-8 a few times.</string>
+    <string name="qibla_no_sensor">This phone has no compass sensor.</string>
+    <string name="qibla_aligned">You are facing the Qibla</string>
+    <string name="qibla_hint">Hold the phone flat, away from metal objects and magnets.</string>
+    <string name="qibla_needle_cd">Qibla is %1$s degrees to your %2$s</string>
+    <string name="qibla_left">left</string>
+    <string name="qibla_right">right</string>
+
+    <!-- Widget -->
+    <string name="widget_name">Next prayer</string>
+    <string name="widget_desc">Shows the next prayer and its time.</string>
+
+    <!-- Cities -->
+    <string name="city_ain_bessem">Aïn Bessem</string>
+    <string name="city_bouira">Bouira</string>
+    <string name="city_sour_el_ghozlane">Sour El Ghozlane</string>
+    <string name="city_lakhdaria">Lakhdaria</string>
+    <string name="city_mchedallah">M’Chedallah</string>
+    <string name="city_algiers">Algiers</string>
+    <string name="city_blida">Blida</string>
+    <string name="city_medea">Médéa</string>
+    <string name="city_tizi_ouzou">Tizi Ouzou</string>
+    <string name="city_bejaia">Béjaïa</string>
+    <string name="city_bordj_bou_arreridj">Bordj Bou Arréridj</string>
+    <string name="city_msila">M’Sila</string>
+    <string name="city_setif">Sétif</string>
+    <string name="city_djelfa">Djelfa</string>
+    <string name="city_constantine">Constantine</string>
+    <string name="city_annaba">Annaba</string>
+    <string name="city_batna">Batna</string>
+    <string name="city_biskra">Biskra</string>
+    <string name="city_chlef">Chlef</string>
+    <string name="city_oran">Oran</string>
+    <string name="city_tlemcen">Tlemcen</string>
+    <string name="city_ghardaia">Ghardaïa</string>
+    <string name="city_ouargla">Ouargla</string>
+    <string name="city_bechar">Béchar</string>
+    <string name="city_tamanrasset">Tamanrasset</string>
+</resources>

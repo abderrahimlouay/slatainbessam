@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">تذكير الصلاة</string>
+
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="prayer_jumuah">الجمعة</string>
+
+    <string name="mode_ring_vibrate">رنين + اهتزاز</string>
+    <string name="mode_ring">رنين فقط</string>
+    <string name="mode_vibrate">اهتزاز فقط</string>
+    <string name="mode_silent">صامت (إشعار فقط)</string>
+    <string name="mode_short_ring_vibrate">كلاهما</string>
+    <string name="mode_short_ring">رنين</string>
+    <string name="mode_short_vibrate">اهتزاز</string>
+    <string name="mode_short_silent">صامت</string>
+    <string name="reminder_off">متوقف</string>
+
+    <string name="tone_soft_chime">جرس ناعم</string>
+    <string name="tone_crystal_bell">جرس بلّوري</string>
+    <string name="tone_gentle_harp">قيثارة هادئة</string>
+    <string name="tone_morning_dew">ندى الصباح</string>
+    <string name="vib_short">قصير</string>
+    <string name="vib_double">مزدوج</string>
+    <string name="vib_long">طويل</string>
+    <string name="vib_gentle_wave">موجة هادئة</string>
+
+    <string name="method_algeria">الجزائر (وزارة الشؤون الدينية)</string>
+    <string name="method_algeria_desc">الفجر 18°، العشاء 17°، العصر حسب الجمهور</string>
+    <string name="method_mwl">رابطة العالم الإسلامي</string>
+    <string name="method_mwl_desc">الفجر 18°، العشاء 17°</string>
+    <string name="method_umm_al_qura">أم القرى (مكة المكرمة)</string>
+    <string name="method_umm_al_qura_desc">الفجر 18.5°، العشاء بعد المغرب بـ90 دقيقة</string>
+    <string name="method_egyptian">الهيئة المصرية العامة للمساحة</string>
+    <string name="method_egyptian_desc">الفجر 19.5°، العشاء 17.5°</string>
+
+    <string name="theme_system">حسب النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="lang_system">حسب النظام</string>
+
+    <string-array name="hijri_months">
+        <item>محرّم</item>
+        <item>صفر</item>
+        <item>ربيع الأول</item>
+        <item>ربيع الآخر</item>
+        <item>جمادى الأولى</item>
+        <item>جمادى الآخرة</item>
+        <item>رجب</item>
+        <item>شعبان</item>
+        <item>رمضان</item>
+        <item>شوّال</item>
+        <item>ذو القعدة</item>
+        <item>ذو الحجة</item>
+    </string-array>
+    <string name="hijri_date_format">%1$s %2$s %3$s هـ</string>
+
+    <string name="home_next_prayer">الصلاة القادمة</string>
+    <string name="home_today">اليوم</string>
+    <string name="home_countdown_cd">%1$s بعد %2$s ساعة و%3$s دقيقة</string>
+    <string name="home_mode_cd">تذكير %1$s: %2$s. انقر مرتين للتغيير.</string>
+    <string name="home_row_cd">%1$s على الساعة %2$s</string>
+    <string name="home_open_settings_cd">إعدادات تذكير %1$s</string>
+    <string name="home_timetable">مواقيت الشهر</string>
+    <string name="home_qibla">القبلة</string>
+    <string name="home_settings">الإعدادات</string>
+    <string name="home_reliability_banner">قد تتأخر التذكيرات: بعض الأذونات غير ممنوحة.</string>
+    <string name="home_reliability_fix">إصلاح</string>
+    <string name="home_mode_changed">%1$s: %2$s</string>
+
+    <string name="sheet_enabled">ذكّرني</string>
+    <string name="sheet_mode">نوع التذكير</string>
+    <string name="sheet_tone">نغمة الرنين</string>
+    <string name="sheet_volume_hint">يتبع مستوى الصوت صوت المنبّه في هاتفك.</string>
+    <string name="sheet_vibration">نمط الاهتزاز</string>
+    <string name="sheet_preview_cd">معاينة %1$s</string>
+    <string name="sheet_pre">تذكير مسبق</string>
+    <string name="sheet_pre_minutes">قبل %1$s د</string>
+    <string name="sheet_pre_mode">نوع التذكير المسبق</string>
+    <string name="sheet_adjust">تعديل الوقت</string>
+    <string name="sheet_adjust_value">%1$s د</string>
+    <string name="sheet_adjust_hint">استعمله إذا اختلفت مواقيت مسجدك بدقيقة أو دقيقتين.</string>
+    <string name="sheet_adjust_decrease">دقيقة أبكر</string>
+    <string name="sheet_adjust_increase">دقيقة أبطأ</string>
+    <string name="sheet_calculated">الوقت المحسوب: %1$s</string>
+    <string name="sheet_done">تم</string>
+
+    <string name="timetable_title">مواقيت الشهر</string>
+    <string name="timetable_day">اليوم</string>
+    <string name="timetable_prev_month">الشهر السابق</string>
+    <string name="timetable_next_month">الشهر التالي</string>
+
+    <string name="settings_title">الإعدادات</string>
+    <string name="section_location">الموقع وطريقة الحساب</string>
+    <string name="settings_location">الموقع</string>
+    <string name="settings_method">طريقة الحساب</string>
+    <string name="section_reminders">التذكيرات</string>
+    <string name="settings_friday">صامت صباح الجمعة</string>
+    <string name="settings_friday_desc">حتى صلاة الجمعة، تظهر التذكيرات كإشعار فقط.</string>
+    <string name="settings_snooze">زر الغفوة</string>
+    <string name="settings_snooze_desc">يضيف «غفوة %1$s د» إلى كل تذكير.</string>
+    <string name="settings_override_dnd">تجاوز وضع «عدم الإزعاج»</string>
+    <string name="settings_override_dnd_desc">عند التفعيل، يرنّ التذكير ويهتز حتى في وضع «عدم الإزعاج» عبر قناة المنبّه. عند الإيقاف، تظهر التذكيرات أثناء «عدم الإزعاج» كإشعار صامت فقط. يتطلب إذن الوصول إلى «عدم الإزعاج».</string>
+    <string name="settings_dnd_access_needed">يلزم إذن الوصول إلى «عدم الإزعاج». انقر لمنحه.</string>
+    <string name="section_display">العرض</string>
+    <string name="settings_language">اللغة</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="settings_dynamic">ألوان ديناميكية</string>
+    <string name="settings_dynamic_desc">استعمال ألوان الخلفية (أندرويد 12 فما فوق).</string>
+    <string name="settings_arabic_digits">أرقام هندية</string>
+    <string name="settings_arabic_digits_desc">عرض الأرقام هكذا ١٢:٣٠</string>
+    <string name="settings_hijri_offset">تعديل التاريخ الهجري</string>
+    <string name="settings_hijri_offset_value">%1$s يوم</string>
+    <string name="section_reliability">الموثوقية</string>
+    <string name="settings_reliability">اجعل التذكيرات موثوقة</string>
+    <string name="settings_reliability_desc">قائمة الأذونات والبطارية</string>
+    <string name="section_about">حول</string>
+    <string name="settings_about">حول التطبيق</string>
+    <string name="about_text">تُحسب المواقيت على هاتفك (بدون إنترنت ولا حساب). تستعمل التذكيرات نغمات قصيرة وهادئة أو الاهتزاز فقط، ولا يوجد أذان. الخطوط: Inter و IBM Plex Sans Arabic (رخصة SIL المفتوحة). الحساب الفلكي: مكتبة Adhan من Batoul Apps (رخصة MIT).</string>
+    <string name="about_version">الإصدار %1$s</string>
+    <string name="ok">حسنًا</string>
+    <string name="cancel">إلغاء</string>
+    <string name="back">رجوع</string>
+
+    <string name="location_title">اختر مدينتك</string>
+    <string name="location_use_gps">استعمال موقعي الحالي</string>
+    <string name="location_gps_locating">جارٍ تحديد الموقع…</string>
+    <string name="location_gps_failed">تعذّر تحديد موقعك. تأكد من تفعيل الموقع، أو اختر مدينة.</string>
+    <string name="location_gps_denied">تم رفض إذن الموقع. يمكنك اختيار مدينة من القائمة.</string>
+    <string name="location_gps_label">موقعي (%1$s، %2$s)</string>
+    <string name="location_selected_cd">%1$s، محددة</string>
+
+    <string name="onb_welcome_title">السلام عليكم</string>
+    <string name="onb_welcome_body">تذكير هادئ بكل صلاة: رنين خفيف أو اهتزاز، بدون أذان. تُحسب المواقيت على هاتفك وتعمل دون اتصال بالإنترنت.</string>
+    <string name="onb_location_title">موقعك</string>
+    <string name="onb_location_body">تُحسب المواقيت لهذا المكان. عين بسام محددة افتراضيًا.</string>
+    <string name="onb_change">تغيير</string>
+    <string name="onb_permissions_title">السماح بالتذكيرات</string>
+    <string name="onb_permissions_body">لكي تصل التذكيرات في الدقيقة المضبوطة حتى والهاتف في وضع السكون، اسمح بما يلي.</string>
+    <string name="onb_next">التالي</string>
+    <string name="onb_start">ابدأ</string>
+    <string name="onb_step">الخطوة %1$s من %2$s</string>
+
+    <string name="perm_notifications">الإشعارات</string>
+    <string name="perm_notifications_desc">ضرورية لعرض تذكيرات الصلاة.</string>
+    <string name="perm_exact">المنبّهات الدقيقة</string>
+    <string name="perm_exact_desc">تسمح بإطلاق التذكير في الدقيقة المضبوطة بدل تأجيله من طرف أندرويد.</string>
+    <string name="perm_battery">بطارية بلا قيود</string>
+    <string name="perm_battery_desc">ابحث عن التطبيق في القائمة واختر «عدم التحسين» / «بلا قيود» حتى لا يؤخر أندرويد التذكيرات أثناء السكون.</string>
+    <string name="perm_dnd">الوصول إلى «عدم الإزعاج»</string>
+    <string name="perm_dnd_desc">مطلوب فقط إذا فعّلت «تجاوز وضع عدم الإزعاج».</string>
+    <string name="perm_autostart">التشغيل التلقائي والعمل في الخلفية</string>
+    <string name="perm_autostart_desc">بعض الشركات المصنّعة تمنع التطبيقات من العمل في الخلفية. افتح إعدادات الشركة واسمح لهذا التطبيق.</string>
+    <string name="perm_allow">سماح</string>
+    <string name="perm_open">فتح الإعدادات</string>
+    <string name="perm_granted">مسموح</string>
+    <string name="perm_not_granted">غير مسموح</string>
+    <string name="reliability_title">اجعل التذكيرات موثوقة</string>
+    <string name="reliability_intro">يوقف أندرويد وبعض الشركات المصنّعة التطبيقات في الخلفية لتوفير البطارية. راجع هذه القائمة مرة واحدة، ثم أرسل لنفسك تذكيرًا تجريبيًا.</string>
+    <string name="reliability_test">إرسال تذكير تجريبي بعد دقيقة</string>
+    <string name="reliability_test_scheduled">تمت برمجة التذكير التجريبي على الساعة %1$s. يمكنك قفل الهاتف الآن.</string>
+    <string name="reliability_next">التذكير القادم: %1$s على الساعة %2$s</string>
+    <string name="reliability_next_pre">التذكير القادم: %1$s، قبلها بـ%2$s د، على الساعة %3$s</string>
+    <string name="reliability_none">لا يوجد تذكير مبرمج: كل التذكيرات متوقفة.</string>
+    <string name="reliability_oem_title">نصائح حسب هاتفك</string>
+    <string name="oem_xiaomi">شاومي / ريدمي / بوكو: الإعدادات › التطبيقات › إدارة التطبيقات › تذكير الصلاة › فعّل التشغيل التلقائي، ثم موفّر البطارية › بلا قيود.</string>
+    <string name="oem_huawei">هواوي / هونر: الإعدادات › البطارية › تشغيل التطبيقات › تذكير الصلاة › إدارة يدوية، وفعّل الخيارات الثلاثة.</string>
+    <string name="oem_samsung">سامسونج: الإعدادات › البطارية › حدود الاستخدام في الخلفية › أزل التطبيق من «التطبيقات النائمة» وأضفه إلى «التطبيقات التي لا تنام أبدًا».</string>
+    <string name="oem_oppo">أوبو / ريلمي / ون بلس: الإعدادات › البطارية › التطبيق › اسمح بالنشاط في الخلفية والتشغيل التلقائي.</string>
+    <string name="oem_vivo">فيفو / iQOO: الإعدادات › البطارية › إدارة استهلاك الطاقة في الخلفية › اسمح للتطبيق.</string>
+    <string name="oem_generic">هواتف أخرى: تأكد أن التطبيق غير مقيّد في إعدادات البطارية.</string>
+
+    <string name="channel_group">تذكيرات الصلاة</string>
+    <string name="channel_ring_vibrate">رنين واهتزاز</string>
+    <string name="channel_ring">رنين</string>
+    <string name="channel_vibrate">اهتزاز</string>
+    <string name="channel_silent">صامت</string>
+    <string name="channel_dnd_suffix">%1$s (رغم «عدم الإزعاج»)</string>
+    <string name="channel_desc">تذكيرات الصلاة بهذا النوع من التنبيه. النغمة والاهتزاز المختاران في التطبيق يشغّلهما التطبيق نفسه.</string>
+    <string name="notif_main_title">%1$s</string>
+    <string name="notif_main_body">حان وقت صلاة %1$s · %2$s</string>
+    <string name="notif_pre_title">%1$s بعد %2$s د</string>
+    <string name="notif_pre_body">%1$s على الساعة %2$s</string>
+    <string name="notif_snooze">غفوة %1$s د</string>
+    <string name="notif_dismiss">إغلاق</string>
+    <string name="notif_silenced_dnd">صامت لأن وضع «عدم الإزعاج» مفعّل.</string>
+    <string name="notif_silenced_friday">صامت حتى صلاة الجمعة.</string>
+    <string name="notif_test_title">تذكير تجريبي</string>
+    <string name="notif_test_body">إذا سمعته أو شعرت به، فالتذكيرات تعمل.</string>
+
+    <string name="qibla_title">اتجاه القبلة</string>
+    <string name="qibla_bearing">%1$s° من الشمال</string>
+    <string name="qibla_distance">%1$s كم إلى مكة المكرمة</string>
+    <string name="qibla_calibrate">البوصلة تحتاج إلى معايرة: حرّك الهاتف على شكل الرقم 8 عدة مرات.</string>
+    <string name="qibla_no_sensor">لا يحتوي هذا الهاتف على بوصلة.</string>
+    <string name="qibla_aligned">أنت متجه نحو القبلة</string>
+    <string name="qibla_hint">أمسك الهاتف بشكل مسطّح بعيدًا عن المعادن والمغناطيس.</string>
+    <string name="qibla_needle_cd">القبلة على بعد %1$s درجة إلى %2$s</string>
+    <string name="qibla_left">يسارك</string>
+    <string name="qibla_right">يمينك</string>
+
+    <string name="widget_name">الصلاة القادمة</string>
+    <string name="widget_desc">يعرض الصلاة القادمة ووقتها.</string>
+
+    <string name="city_ain_bessem">عين بسام</string>
+    <string name="city_bouira">البويرة</string>
+    <string name="city_sour_el_ghozlane">سور الغزلان</string>
+    <string name="city_lakhdaria">الأخضرية</string>
+    <string name="city_mchedallah">مشدالة</string>
+    <string name="city_algiers">الجزائر العاصمة</string>
+    <string name="city_blida">البليدة</string>
+    <string name="city_medea">المدية</string>
+    <string name="city_tizi_ouzou">تيزي وزو</string>
+    <string name="city_bejaia">بجاية</string>
+    <string name="city_bordj_bou_arreridj">برج بوعريريج</string>
+    <string name="city_msila">المسيلة</string>
+    <string name="city_setif">سطيف</string>
+    <string name="city_djelfa">الجلفة</string>
+    <string name="city_constantine">قسنطينة</string>
+    <string name="city_annaba">عنابة</string>
+    <string name="city_batna">باتنة</string>
+    <string name="city_biskra">بسكرة</string>
+    <string name="city_chlef">الشلف</string>
+    <string name="city_oran">وهران</string>
+    <string name="city_tlemcen">تلمسان</string>
+    <string name="city_ghardaia">غرداية</string>
+    <string name="city_ouargla">ورقلة</string>
+    <string name="city_bechar">بشار</string>
+    <string name="city_tamanrasset">تمنراست</string>
+</resources>

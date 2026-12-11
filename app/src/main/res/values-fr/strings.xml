@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rappel de prière</string>
+
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Lever du soleil</string>
+    <string name="prayer_dhuhr">Dhohr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Icha</string>
+    <string name="prayer_jumuah">Joumou’a</string>
+
+    <string name="mode_ring_vibrate">Sonnerie + vibration</string>
+    <string name="mode_ring">Sonnerie seule</string>
+    <string name="mode_vibrate">Vibration seule</string>
+    <string name="mode_silent">Silencieux (notification seule)</string>
+    <string name="mode_short_ring_vibrate">Les deux</string>
+    <string name="mode_short_ring">Sonnerie</string>
+    <string name="mode_short_vibrate">Vibreur</string>
+    <string name="mode_short_silent">Silence</string>
+    <string name="reminder_off">Désactivé</string>
+
+    <string name="tone_soft_chime">Carillon doux</string>
+    <string name="tone_crystal_bell">Cloche cristal</string>
+    <string name="tone_gentle_harp">Harpe légère</string>
+    <string name="tone_morning_dew">Rosée du matin</string>
+    <string name="vib_short">Courte</string>
+    <string name="vib_double">Double</string>
+    <string name="vib_long">Longue</string>
+    <string name="vib_gentle_wave">Vague douce</string>
+
+    <string name="method_algeria">Algérie (ministère des Affaires religieuses)</string>
+    <string name="method_algeria_desc">Fajr 18°, Icha 17°, Asr standard</string>
+    <string name="method_mwl">Ligue islamique mondiale</string>
+    <string name="method_mwl_desc">Fajr 18°, Icha 17°</string>
+    <string name="method_umm_al_qura">Umm al-Qura (La Mecque)</string>
+    <string name="method_umm_al_qura_desc">Fajr 18,5°, Icha 90 min après le Maghrib</string>
+    <string name="method_egyptian">Autorité générale égyptienne</string>
+    <string name="method_egyptian_desc">Fajr 19,5°, Icha 17,5°</string>
+
+    <string name="theme_system">Par défaut du système</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="lang_system">Par défaut du système</string>
+
+    <string-array name="hijri_months">
+        <item>Mouharram</item>
+        <item>Safar</item>
+        <item>Rabi’ al-awwal</item>
+        <item>Rabi’ ath-thani</item>
+        <item>Joumada al-oula</item>
+        <item>Joumada ath-thania</item>
+        <item>Rajab</item>
+        <item>Cha’bane</item>
+        <item>Ramadan</item>
+        <item>Chawwal</item>
+        <item>Dhou al-qi’da</item>
+        <item>Dhou al-hijja</item>
+    </string-array>
+    <string name="hijri_date_format">%1$s %2$s %3$s H</string>
+
+    <string name="home_next_prayer">Prochaine prière</string>
+    <string name="home_today">Aujourd’hui</string>
+    <string name="home_countdown_cd">%1$s dans %2$s heures %3$s minutes</string>
+    <string name="home_mode_cd">Rappel de %1$s : %2$s. Touchez deux fois pour changer.</string>
+    <string name="home_row_cd">%1$s à %2$s</string>
+    <string name="home_open_settings_cd">Réglages du rappel pour %1$s</string>
+    <string name="home_timetable">Horaires du mois</string>
+    <string name="home_qibla">Qibla</string>
+    <string name="home_settings">Réglages</string>
+    <string name="home_reliability_banner">Les rappels peuvent arriver en retard : des autorisations manquent.</string>
+    <string name="home_reliability_fix">Corriger</string>
+    <string name="home_mode_changed">%1$s : %2$s</string>
+
+    <string name="sheet_enabled">Me rappeler</string>
+    <string name="sheet_mode">Mode de rappel</string>
+    <string name="sheet_tone">Sonnerie</string>
+    <string name="sheet_volume_hint">Le volume suit le volume des alarmes du téléphone.</string>
+    <string name="sheet_vibration">Motif de vibration</string>
+    <string name="sheet_preview_cd">Écouter %1$s</string>
+    <string name="sheet_pre">Pré-rappel</string>
+    <string name="sheet_pre_minutes">%1$s min avant</string>
+    <string name="sheet_pre_mode">Mode du pré-rappel</string>
+    <string name="sheet_adjust">Ajustement de l’heure</string>
+    <string name="sheet_adjust_value">%1$s min</string>
+    <string name="sheet_adjust_hint">Utile si les horaires de votre mosquée diffèrent d’une ou deux minutes.</string>
+    <string name="sheet_adjust_decrease">Une minute plus tôt</string>
+    <string name="sheet_adjust_increase">Une minute plus tard</string>
+    <string name="sheet_calculated">Heure calculée : %1$s</string>
+    <string name="sheet_done">Terminé</string>
+
+    <string name="timetable_title">Horaires du mois</string>
+    <string name="timetable_day">Jour</string>
+    <string name="timetable_prev_month">Mois précédent</string>
+    <string name="timetable_next_month">Mois suivant</string>
+
+    <string name="settings_title">Réglages</string>
+    <string name="section_location">Lieu et calcul</string>
+    <string name="settings_location">Lieu</string>
+    <string name="settings_method">Méthode de calcul</string>
+    <string name="section_reminders">Rappels</string>
+    <string name="settings_friday">Silence le vendredi matin</string>
+    <string name="settings_friday_desc">Jusqu’à la Joumou’a, les rappels affichent seulement une notification.</string>
+    <string name="settings_snooze">Bouton Répéter</string>
+    <string name="settings_snooze_desc">Ajoute « Répéter dans %1$s min » à chaque rappel.</string>
+    <string name="settings_override_dnd">Ignorer « Ne pas déranger »</string>
+    <string name="settings_override_dnd_desc">Activé : les rappels sonnent et vibrent même en mode « Ne pas déranger », via le canal des alarmes. Désactivé : pendant « Ne pas déranger », les rappels affichent seulement une notification silencieuse. Nécessite l’accès « Ne pas déranger ».</string>
+    <string name="settings_dnd_access_needed">L’accès « Ne pas déranger » est nécessaire. Touchez pour l’accorder.</string>
+    <string name="section_display">Affichage</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_dynamic">Couleurs dynamiques</string>
+    <string name="settings_dynamic_desc">Utiliser les couleurs du fond d’écran (Android 12+).</string>
+    <string name="settings_arabic_digits">Chiffres arabes orientaux</string>
+    <string name="settings_arabic_digits_desc">Afficher les nombres comme ١٢:٣٠</string>
+    <string name="settings_hijri_offset">Ajustement de la date hégirienne</string>
+    <string name="settings_hijri_offset_value">%1$s jour(s)</string>
+    <string name="section_reliability">Fiabilité</string>
+    <string name="settings_reliability">Rendre les rappels fiables</string>
+    <string name="settings_reliability_desc">Autorisations et batterie</string>
+    <string name="section_about">À propos</string>
+    <string name="settings_about">À propos de l’application</string>
+    <string name="about_text">Les horaires sont calculés sur votre téléphone (sans internet ni compte). Les rappels utilisent uniquement des sons courts et doux ou la vibration, jamais d’adhan. Polices : Inter et IBM Plex Sans Arabic (SIL Open Font License). Calcul astronomique : bibliothèque Adhan de Batoul Apps (MIT).</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Annuler</string>
+    <string name="back">Retour</string>
+
+    <string name="location_title">Choisissez votre ville</string>
+    <string name="location_use_gps">Utiliser ma position actuelle</string>
+    <string name="location_gps_locating">Localisation…</string>
+    <string name="location_gps_failed">Impossible d’obtenir votre position. Vérifiez que la localisation est activée, ou choisissez une ville.</string>
+    <string name="location_gps_denied">L’autorisation de localisation a été refusée. Vous pouvez choisir une ville dans la liste.</string>
+    <string name="location_gps_label">Ma position (%1$s, %2$s)</string>
+    <string name="location_selected_cd">%1$s, sélectionnée</string>
+
+    <string name="onb_welcome_title">Assalamou alaykoum</string>
+    <string name="onb_welcome_body">Des rappels discrets pour chaque prière : une sonnerie douce ou une vibration, jamais d’adhan. Les horaires sont calculés sur votre téléphone et fonctionnent entièrement hors ligne.</string>
+    <string name="onb_location_title">Votre lieu</string>
+    <string name="onb_location_body">Les horaires sont calculés pour ce lieu. Aïn Bessem est sélectionnée par défaut.</string>
+    <string name="onb_change">Modifier</string>
+    <string name="onb_permissions_title">Autoriser les rappels</string>
+    <string name="onb_permissions_body">Pour que les rappels arrivent à la minute près, même téléphone en veille, autorisez les éléments suivants.</string>
+    <string name="onb_next">Suivant</string>
+    <string name="onb_start">Commencer</string>
+    <string name="onb_step">Étape %1$s sur %2$s</string>
+
+    <string name="perm_notifications">Notifications</string>
+    <string name="perm_notifications_desc">Nécessaires pour afficher les rappels.</string>
+    <string name="perm_exact">Alarmes exactes</string>
+    <string name="perm_exact_desc">Permet aux rappels de sonner à la minute exacte au lieu d’être regroupés par Android.</string>
+    <string name="perm_battery">Batterie sans restriction</string>
+    <string name="perm_battery_desc">Trouvez l’application dans la liste et choisissez « Ne pas optimiser » / « Sans restriction » pour qu’Android ne retarde pas les rappels en veille.</string>
+    <string name="perm_dnd">Accès « Ne pas déranger »</string>
+    <string name="perm_dnd_desc">Nécessaire seulement si vous activez « Ignorer Ne pas déranger ».</string>
+    <string name="perm_autostart">Démarrage auto et activité en arrière-plan</string>
+    <string name="perm_autostart_desc">Certains fabricants empêchent les applications de démarrer en arrière-plan. Ouvrez les réglages du fabricant et autorisez cette application.</string>
+    <string name="perm_allow">Autoriser</string>
+    <string name="perm_open">Ouvrir les réglages</string>
+    <string name="perm_granted">Autorisé</string>
+    <string name="perm_not_granted">Non autorisé</string>
+    <string name="reliability_title">Rendre les rappels fiables</string>
+    <string name="reliability_intro">Android et certains fabricants arrêtent les applications en arrière-plan pour économiser la batterie. Parcourez cette liste une fois, puis envoyez-vous un rappel de test.</string>
+    <string name="reliability_test">Envoyer un rappel de test dans 1 minute</string>
+    <string name="reliability_test_scheduled">Rappel de test prévu à %1$s. Vous pouvez verrouiller le téléphone.</string>
+    <string name="reliability_next">Prochain rappel : %1$s à %2$s</string>
+    <string name="reliability_next_pre">Prochain rappel : %1$s, %2$s min avant, à %3$s</string>
+    <string name="reliability_none">Aucun rappel programmé : tous les rappels sont désactivés.</string>
+    <string name="reliability_oem_title">Conseils pour votre téléphone</string>
+    <string name="oem_xiaomi">Xiaomi / Redmi / POCO : Paramètres › Applications › Gérer les applications › Rappel de prière › activer Démarrage automatique, puis Économiseur de batterie › Aucune restriction.</string>
+    <string name="oem_huawei">Huawei / Honor : Paramètres › Batterie › Lancement d’applications › Rappel de prière › Gérer manuellement, et activer les trois options.</string>
+    <string name="oem_samsung">Samsung : Paramètres › Batterie › Limites d’utilisation en arrière-plan › retirer l’application des « Applications en veille » et l’ajouter aux « Applications jamais en veille ».</string>
+    <string name="oem_oppo">OPPO / realme / OnePlus : Paramètres › Batterie › l’application › autoriser l’activité en arrière-plan et le lancement automatique.</string>
+    <string name="oem_vivo">vivo / iQOO : Paramètres › Batterie › Gestion de la consommation en arrière-plan › autoriser l’application.</string>
+    <string name="oem_generic">Autres téléphones : vérifiez que l’application n’est pas restreinte dans les réglages de batterie.</string>
+
+    <string name="channel_group">Rappels de prière</string>
+    <string name="channel_ring_vibrate">Sonnerie et vibration</string>
+    <string name="channel_ring">Sonnerie</string>
+    <string name="channel_vibrate">Vibration</string>
+    <string name="channel_silent">Silencieux</string>
+    <string name="channel_dnd_suffix">%1$s (malgré « Ne pas déranger »)</string>
+    <string name="channel_desc">Rappels de prière avec ce style d’alerte. La sonnerie et la vibration choisies dans l’application sont jouées par l’application elle-même.</string>
+    <string name="notif_main_title">%1$s</string>
+    <string name="notif_main_body">C’est l’heure de %1$s · %2$s</string>
+    <string name="notif_pre_title">%1$s dans %2$s min</string>
+    <string name="notif_pre_body">%1$s à %2$s</string>
+    <string name="notif_snooze">Répéter dans %1$s min</string>
+    <string name="notif_dismiss">Ignorer</string>
+    <string name="notif_silenced_dnd">Silencieux car « Ne pas déranger » est activé.</string>
+    <string name="notif_silenced_friday">Silencieux jusqu’à la Joumou’a.</string>
+    <string name="notif_test_title">Rappel de test</string>
+    <string name="notif_test_body">Si vous l’avez entendu ou senti, vos rappels fonctionnent.</string>
+
+    <string name="qibla_title">Direction de la Qibla</string>
+    <string name="qibla_bearing">%1$s° depuis le nord</string>
+    <string name="qibla_distance">%1$s km jusqu’à La Mecque</string>
+    <string name="qibla_calibrate">La boussole doit être calibrée : décrivez un 8 avec le téléphone plusieurs fois.</string>
+    <string name="qibla_no_sensor">Ce téléphone n’a pas de boussole.</string>
+    <string name="qibla_aligned">Vous êtes face à la Qibla</string>
+    <string name="qibla_hint">Tenez le téléphone à plat, loin des objets métalliques et des aimants.</string>
+    <string name="qibla_needle_cd">La Qibla est à %1$s degrés sur votre %2$s</string>
+    <string name="qibla_left">gauche</string>
+    <string name="qibla_right">droite</string>
+
+    <string name="widget_name">Prochaine prière</string>
+    <string name="widget_desc">Affiche la prochaine prière et son heure.</string>
+
+    <string name="city_ain_bessem">Aïn Bessem</string>
+    <string name="city_bouira">Bouira</string>
+    <string name="city_sour_el_ghozlane">Sour El Ghozlane</string>
+    <string name="city_lakhdaria">Lakhdaria</string>
+    <string name="city_mchedallah">M’Chedallah</string>
+    <string name="city_algiers">Alger</string>
+    <string name="city_blida">Blida</string>
+    <string name="city_medea">Médéa</string>
+    <string name="city_tizi_ouzou">Tizi Ouzou</string>
+    <string name="city_bejaia">Béjaïa</string>
+    <string name="city_bordj_bou_arreridj">Bordj Bou Arréridj</string>
+    <string name="city_msila">M’Sila</string>
+    <string name="city_setif">Sétif</string>
+    <string name="city_djelfa">Djelfa</string>
+    <string name="city_constantine">Constantine</string>
+    <string name="city_annaba">Annaba</string>
+    <string name="city_batna">Batna</string>
+    <string name="city_biskra">Biskra</string>
+    <string name="city_chlef">Chlef</string>
+    <string name="city_oran">Oran</string>
+    <string name="city_tlemcen">Tlemcen</string>
+    <string name="city_ghardaia">Ghardaïa</string>
+    <string name="city_ouargla">Ouargla</string>
+    <string name="city_bechar">Béchar</string>
+    <string name="city_tamanrasset">Tamanrasset</string>
+</resources>
