@@ -13,6 +13,8 @@ data class AppSettings(
     val overrideDnd: Boolean = false,
     val snoozeEnabled: Boolean = true,
     val snoozeMinutes: Int = 5,
+    /** BCP-47 tag ("ar", "fr", "en") or empty for the system language. */
+    val languageTag: String = "",
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = false,
     val arabicDigits: Boolean = false,
