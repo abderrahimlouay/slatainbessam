@@ -13,6 +13,8 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- Android 16+: lets the "next prayer" notification appear as a Live Update (status-bar chip). -->
+    <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Optional "Override Do Not Disturb"; the user grants it in system settings. -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <!-- Optional "Use my current location"; city-level accuracy is enough for prayer times. -->
@@ -54,6 +56,10 @@
 
         <receiver
             android:name=".alarm.NotificationActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name=".alarm.StatusRefreshReceiver"
             android:exported="false" />
 
         <!-- System broadcasts below are protected: only the OS can send them. -->

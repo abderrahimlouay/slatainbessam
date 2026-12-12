@@ -1,6 +1,16 @@
 package com.blueprintdesign.prayerreminder.ui.settings
 
 import android.os.Build
+import com.blueprintdesign.prayerreminder.domain.model.Prayer
+import com.blueprintdesign.prayerreminder.domain.model.AppSettings
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.material.icons.rounded.Remove
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Groups
+import androidx.compose.material.icons.rounded.Timer
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.Column
@@ -69,7 +79,7 @@ import com.blueprintdesign.prayerreminder.ui.util.SystemSettings
 import com.blueprintdesign.prayerreminder.ui.util.formatNumber
 import com.blueprintdesign.prayerreminder.ui.util.formatSigned
 
-private enum class SettingsDialog { METHOD, THEME, LANGUAGE, HIJRI, ABOUT }
+private enum class SettingsDialog { METHOD, THEME, LANGUAGE, HIJRI, IQAMA, ABOUT }
 
 private val LANGUAGES = listOf("" to R.string.lang_system, "ar" to R.string.lang_ar, "fr" to R.string.lang_fr, "en" to R.string.lang_en)
 
@@ -157,6 +167,24 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_dnd_access_needed),
                     subtitleColor = MaterialTheme.colorScheme.error,
                     onClick = { SystemSettings.openDndAccessSettings(context) },
+                )
+            }
+
+            HorizontalDivider(Modifier.padding(top = Spacing.xs))
+            SectionHeader(stringResource(R.string.section_status))
+            SwitchSettingsItem(
+                title = stringResource(R.string.settings_status),
+                subtitle = stringResource(R.string.settings_status_desc),
+                icon = Icons.Rounded.Timer,
+                checked = s.statusNotification,
+                onCheckedChange = viewModel::setStatusNotification,
+            )
+            if (s.statusNotification) {
+                SettingsItem(
+                    title = stringResource(R.string.settings_iqama),
+                    subtitle = stringResource(R.string.settings_iqama_desc),
+                    icon = Icons.Rounded.Groups,
+                    onClick = { dialog = SettingsDialog.IQAMA },
                 )
             }
 
@@ -255,6 +283,11 @@ fun SettingsScreen(
                 onSelect = viewModel::setHijriOffset,
                 onDismiss = { dialog = null },
             )
+            SettingsDialog.IQAMA -> IqamaDialog(
+                settings = s,
+                onChange = viewModel::setIqama,
+                onDismiss = { dialog = null },
+            )
             SettingsDialog.ABOUT -> AlertDialog(
                 onDismissRequest = { dialog = null },
                 confirmButton = { TextButton(onClick = { dialog = null }) { Text(stringResource(R.string.ok)) } },
@@ -311,6 +344,62 @@ private fun <T> ChoiceDialog(
                         }
                     }
                 }
+            }
+        },
+    )
+}
+
+/** One −/+ row per obligatory prayer; changes apply immediately. */
+@Composable
+private fun IqamaDialog(settings: AppSettings, onChange: (Prayer, Int) -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.sheet_done)) } },
+        title = { Text(stringResource(R.string.settings_iqama)) },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(
+                    stringResource(R.string.settings_iqama_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Prayer.obligatory.forEach { prayer ->
+                    val name = stringResource(prayer.labelRes)
+                    val minutes = settings.iqama(prayer)
+                    val less = stringResource(R.string.iqama_less, name)
+                    val more = stringResource(R.string.iqama_more, name)
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 56.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                        IconButton(
+                            onClick = { onChange(prayer, minutes - 1) },
+                            enabled = minutes > 0,
+                            modifier = Modifier.semantics { contentDescription = less },
+                        ) { Icon(Icons.Rounded.Remove, contentDescription = null) }
+                        Text(
+                            if (minutes == 0) stringResource(R.string.reminder_off)
+                            else stringResource(R.string.iqama_minutes, formatNumber(minutes)),
+                            style = MaterialTheme.typography.titleMedium,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.widthIn(min = 64.dp),
+                        )
+                        IconButton(
+                            onClick = { onChange(prayer, minutes + 1) },
+                            enabled = minutes < AppSettings.MAX_IQAMA,
+                            modifier = Modifier.semantics { contentDescription = more },
+                        ) { Icon(Icons.Rounded.Add, contentDescription = null) }
+                    }
+                }
+                Text(
+                    stringResource(R.string.iqama_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = Spacing.xs),
+                )
             }
         },
     )

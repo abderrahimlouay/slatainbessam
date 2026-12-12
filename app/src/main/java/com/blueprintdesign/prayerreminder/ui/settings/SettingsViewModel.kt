@@ -6,6 +6,7 @@ import com.blueprintdesign.prayerreminder.data.ReliabilityChecker
 import com.blueprintdesign.prayerreminder.data.SettingsRepository
 import com.blueprintdesign.prayerreminder.domain.model.AppSettings
 import com.blueprintdesign.prayerreminder.domain.model.CalculationMethodType
+import com.blueprintdesign.prayerreminder.domain.model.Prayer
 import com.blueprintdesign.prayerreminder.domain.model.ThemeMode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -45,4 +46,6 @@ class SettingsViewModel @Inject constructor(
     fun setSnooze(on: Boolean) = update { it.copy(snoozeEnabled = on) }
     fun setOverrideDnd(on: Boolean) = update { it.copy(overrideDnd = on) }
     fun setHijriOffset(days: Int) = update { it.copy(hijriOffsetDays = days.coerceIn(-2, 2)) }
+    fun setStatusNotification(on: Boolean) = update { it.copy(statusNotification = on) }
+    fun setIqama(prayer: Prayer, minutes: Int) = update { it.withIqama(prayer, minutes) }
 }

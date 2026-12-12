@@ -20,11 +20,33 @@ data class AppSettings(
     val arabicDigits: Boolean = false,
     /** Correction for local moon sighting, in days (−2…+2). */
     val hijriOffsetDays: Int = 0,
+    /** Ongoing notification with the next prayer and a live countdown to the adhan, then the iqama. */
+    val statusNotification: Boolean = true,
+    /** Minutes from adhan to iqama per obligatory prayer; 0 skips the iqama countdown. */
+    val iqamaMinutes: Map<Prayer, Int> = DEFAULT_IQAMA,
 ) {
+    fun iqama(prayer: Prayer): Int = iqamaMinutes[prayer] ?: DEFAULT_IQAMA[prayer] ?: 0
+
+    fun withIqama(prayer: Prayer, minutes: Int): AppSettings =
+        copy(iqamaMinutes = iqamaMinutes + (prayer to minutes.coerceIn(0, MAX_IQAMA)))
+
     fun config(prayer: Prayer): PrayerReminderConfig = prayers[prayer] ?: PrayerReminderConfig.defaultFor(prayer)
 
     fun withConfig(prayer: Prayer, config: PrayerReminderConfig): AppSettings =
         copy(prayers = prayers + (prayer to config))
 
     val adjustments: Map<Prayer, Int> get() = Prayer.entries.associateWith { config(it).adjustmentMinutes }
+
+    companion object {
+        const val MAX_IQAMA = 60
+
+        /** Typical gaps in Algerian mosques; every mosque differs, so users adjust them. */
+        val DEFAULT_IQAMA: Map<Prayer, Int> = mapOf(
+            Prayer.FAJR to 20,
+            Prayer.DHUHR to 15,
+            Prayer.ASR to 15,
+            Prayer.MAGHRIB to 10,
+            Prayer.ISHA to 15,
+        )
+    }
 }

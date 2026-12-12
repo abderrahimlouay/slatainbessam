@@ -8,6 +8,7 @@ import com.blueprintdesign.prayerreminder.domain.model.PrayerDay
 import com.blueprintdesign.prayerreminder.domain.model.ReminderEvent
 import com.blueprintdesign.prayerreminder.domain.model.ReminderKind
 import com.blueprintdesign.prayerreminder.domain.reminder.NextReminderFinder
+import com.blueprintdesign.prayerreminder.notification.StatusNotifier
 import com.blueprintdesign.prayerreminder.widget.WidgetUpdater
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -30,6 +31,7 @@ class ReminderScheduler @Inject constructor(
     private val calculator: PrayerTimesCalculator,
     private val alarmScheduler: AlarmScheduler,
     private val widgetUpdater: WidgetUpdater,
+    private val statusNotifier: StatusNotifier,
     private val clock: Clock,
 ) {
     private val mutex = Mutex()
@@ -55,6 +57,7 @@ class ReminderScheduler @Inject constructor(
             alarmScheduler.schedule(AlarmScheduler.Slot.NEXT, ReminderPayload.from(next))
         }
         widgetUpdater.requestUpdate()
+        runCatching { statusNotifier.refresh() }
         next
     }
 

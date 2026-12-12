@@ -24,6 +24,7 @@ Available in Arabic, French and English, with full right-to-left support.
 - **Monthly timetable**, **Hijri date** (with a ±2 day correction for local moon sighting) and a **Qibla compass**.
 - **Location**: a built-in list of 26 Algerian cities (all of Bouira wilaya plus the major cities), or the device's coarse location.
 - **Home-screen widget** showing the next prayer and its time.
+- **Next prayer countdown**: an ongoing, silent notification (a Live Update on Android 16+) counting down to the adhan, then to the iqama, with the adhan-to-iqama gap set per prayer in Settings. The system draws the countdown, so the app wakes only at each adhan and iqama.
 - **Reliability screen**: checks notifications, exact alarms, battery restrictions and Do Not Disturb access, with manufacturer-specific advice for aggressive battery savers.
 - Light, dark and system themes, optional dynamic color and Arabic-Indic digits.
 
@@ -104,6 +105,7 @@ Notification channels are created one per mode, so each mode's sound and vibrati
 | `SCHEDULE_EXACT_ALARM` (≤ Android 12L) / `USE_EXACT_ALARM` (Android 13+) | Fire reminders at the exact prayer time. |
 | `RECEIVE_BOOT_COMPLETED` | Reschedule after a reboot. |
 | `FOREGROUND_SERVICE`, `WAKE_LOCK`, `VIBRATE` | Play the short tone and vibrate reliably while the screen is off. |
+| `POST_PROMOTED_NOTIFICATIONS` | Show the next-prayer countdown as a Live Update (status-bar chip) on Android 16+. Normal permission, no prompt. |
 | `ACCESS_NOTIFICATION_POLICY` | Optional: override Do Not Disturb. Granted by the user in system settings. |
 | `ACCESS_COARSE_LOCATION` | Optional: "Use my current location". City-level accuracy is enough. |
 

@@ -231,4 +231,21 @@
     <string name="city_ouargla">ورقلة</string>
     <string name="city_bechar">بشار</string>
     <string name="city_tamanrasset">تمنراست</string>
+
+    <!-- Next prayer status notification -->
+    <string name="channel_status">العدّ التنازلي للصلاة القادمة</string>
+    <string name="channel_status_desc">إشعار دائم يعرض الوقت المتبقي حتى الأذان والإقامة القادمين.</string>
+    <string name="status_adhan_title">%1$s على الساعة %2$s</string>
+    <string name="status_adhan_text">الوقت المتبقي حتى الأذان</string>
+    <string name="status_iqama_title">إقامة %1$s على الساعة %2$s</string>
+    <string name="status_iqama_text">الوقت المتبقي حتى الإقامة · كان الأذان على الساعة %1$s</string>
+    <string name="section_status">شريط الإشعارات</string>
+    <string name="settings_status">العدّ التنازلي للصلاة القادمة</string>
+    <string name="settings_status_desc">يعرض الصلاة القادمة في الإشعارات مع عدّ تنازلي حتى الأذان، ثم حتى الإقامة.</string>
+    <string name="settings_iqama">أوقات الإقامة</string>
+    <string name="settings_iqama_desc">عدد الدقائق بين الأذان والإقامة في مسجدك</string>
+    <string name="iqama_minutes">%1$s د</string>
+    <string name="iqama_hint">اجعل الصلاة على 0 لإخفاء العدّ حتى إقامتها.</string>
+    <string name="iqama_less">%1$s: دقيقة أقل</string>
+    <string name="iqama_more">%1$s: دقيقة أكثر</string>
 </resources>

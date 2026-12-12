@@ -24,6 +24,8 @@ import com.blueprintdesign.prayerreminder.domain.model.VibrationPattern
  */
 object NotificationChannels {
     const val GROUP_ID = "prayer_reminders"
+    /** Quiet channel for the ongoing "next prayer" countdown. */
+    const val STATUS_ID = "status_next_prayer"
     private const val PREFIX = "reminder_"
     private const val DND_SUFFIX = "_dnd"
 
@@ -44,6 +46,15 @@ object NotificationChannels {
             listOfNotNull(build(context, mode, bypassDnd = false), if (withDnd) build(context, mode, bypassDnd = true) else null)
         }
         nm.createNotificationChannels(channels)
+        nm.createNotificationChannel(
+            NotificationChannel(STATUS_ID, context.getString(R.string.channel_status), NotificationManager.IMPORTANCE_LOW).apply {
+                description = context.getString(R.string.channel_status_desc)
+                setShowBadge(false)
+                setSound(null, null)
+                enableVibration(false)
+                lockscreenVisibility = android.app.Notification.VISIBILITY_PUBLIC
+            },
+        )
     }
 
     private fun build(context: Context, mode: ReminderMode, bypassDnd: Boolean): NotificationChannel {

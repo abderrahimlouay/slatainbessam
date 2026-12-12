@@ -250,4 +250,21 @@
     <string name="city_ouargla">Ouargla</string>
     <string name="city_bechar">Béchar</string>
     <string name="city_tamanrasset">Tamanrasset</string>
+
+    <!-- Next prayer status notification -->
+    <string name="channel_status">Next prayer countdown</string>
+    <string name="channel_status_desc">Ongoing notification with the time left until the next adhan and iqama.</string>
+    <string name="status_adhan_title">%1$s at %2$s</string>
+    <string name="status_adhan_text">Time left until the adhan</string>
+    <string name="status_iqama_title">%1$s iqama at %2$s</string>
+    <string name="status_iqama_text">Time left until the iqama · adhan was at %1$s</string>
+    <string name="section_status">Notification bar</string>
+    <string name="settings_status">Next prayer countdown</string>
+    <string name="settings_status_desc">Shows the next prayer in your notifications with a live countdown to the adhan, then to the iqama.</string>
+    <string name="settings_iqama">Iqama times</string>
+    <string name="settings_iqama_desc">Minutes between the adhan and the iqama at your mosque</string>
+    <string name="iqama_minutes">%1$s min</string>
+    <string name="iqama_hint">Set a prayer to 0 to skip its iqama countdown.</string>
+    <string name="iqama_less">%1$s: one minute less</string>
+    <string name="iqama_more">%1$s: one minute more</string>
 </resources>
