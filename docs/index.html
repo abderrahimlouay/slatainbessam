@@ -73,13 +73,13 @@
   .shots img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); background: #0d1513; display: block; }
   .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; text-align: center; }
 
-  .steps { counter-reset: step; display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; max-width: 760px; }
+  .steps { counter-reset: step; display: grid; gap: 14px; padding: 0; margin: 0; list-style: none; }
   .steps li { counter-increment: step; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px 18px 68px; position: relative; }
   [dir="rtl"] .steps li { padding: 18px 68px 18px 20px; }
   .steps li::before { content: counter(step); position: absolute; inset-inline-start: 20px; top: 18px; width: 32px; height: 32px; border-radius: 50%; background: var(--emerald); color: #fff; font-weight: 700; display: grid; place-items: center; }
   .steps strong { display: block; margin-bottom: 2px; }
   .steps span { color: var(--muted); font-size: 15.5px; }
-  .note { margin-top: 20px; max-width: 760px; background: #FBF3DF; border: 1px solid #EBD7A6; border-radius: var(--radius); padding: 16px 20px; color: #5a4512; font-size: 15.5px; }
+  .note { margin-top: 20px; background: #FBF3DF; border: 1px solid #EBD7A6; border-radius: var(--radius); padding: 16px 20px; color: #5a4512; font-size: 15.5px; }
 
   .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .fact { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
