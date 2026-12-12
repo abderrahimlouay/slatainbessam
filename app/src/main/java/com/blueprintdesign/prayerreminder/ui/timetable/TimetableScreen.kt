@@ -36,6 +36,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -84,6 +85,7 @@ fun TimetableScreen(onBack: () -> Unit, viewModel: TimetableViewModel = hiltView
         }
         val locale = LocalConfiguration.current.locales[0]
         val context = LocalContext.current
+        val resources = LocalResources.current
         val arabic = LocalArabicDigits.current
         // Columns widen with the font scale so 200% text never clips; the table then scrolls sideways.
         val fontScale = LocalDensity.current.fontScale
@@ -142,7 +144,7 @@ fun TimetableScreen(onBack: () -> Unit, viewModel: TimetableViewModel = hiltView
                             val dayName = DateTimeFormatter.ofPattern("EEE", locale).format(day.date)
                             val rowDescription = buildString {
                                 append(DateTimeFormatter.ofPattern("EEEE d MMMM", locale).format(day.date))
-                                columns.forEach { p -> append(", "); append(context.getString(p.labelRes)); append(' '); append(Formatting.time(context, day[p], arabic)) }
+                                columns.forEach { p -> append(", "); append(resources.getString(p.labelRes)); append(' '); append(Formatting.time(context, day[p], arabic)) }
                             }
                             Row(
                                 Modifier

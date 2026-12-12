@@ -23,6 +23,11 @@ val Prayer.labelRes: Int
         Prayer.ISHA -> R.string.prayer_isha
     }
 
+/** Dhuhr is called Jumu’ah on Fridays. */
+@StringRes
+fun Prayer.labelResOn(date: java.time.LocalDate): Int =
+    if (this == Prayer.DHUHR && date.dayOfWeek == java.time.DayOfWeek.FRIDAY) R.string.prayer_jumuah else labelRes
+
 @get:StringRes
 val ReminderMode.labelRes: Int
     get() = when (this) {

@@ -32,7 +32,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -49,8 +49,8 @@ import com.blueprintdesign.prayerreminder.ui.theme.Spacing
 fun LocationPickerScreen(onBack: () -> Unit, viewModel: LocationViewModel = hiltViewModel()) {
     val current by viewModel.current.collectAsStateWithLifecycle()
     val gps by viewModel.gps.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val gpsLabel = { lat: String, lon: String -> context.getString(R.string.location_gps_label, lat, lon) }
+    val resources = LocalResources.current
+    val gpsLabel = { lat: String, lon: String -> resources.getString(R.string.location_gps_label, lat, lon) }
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) viewModel.useDeviceLocation(gpsLabel, onBack) else viewModel.onPermissionDenied()
     }

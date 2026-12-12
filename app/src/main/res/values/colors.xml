@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="brand_emerald">#FF0F5C4D</color>
-    <color name="brand_gold">#FFC9A24B</color>
     <color name="window_background">#FFF8F5EE</color>
     <color name="ic_launcher_background">#FF0F5C4D</color>
 </resources>

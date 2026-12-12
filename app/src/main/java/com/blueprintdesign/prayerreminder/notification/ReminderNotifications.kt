@@ -14,7 +14,7 @@ import com.blueprintdesign.prayerreminder.R
 import com.blueprintdesign.prayerreminder.alarm.NotificationActionReceiver
 import com.blueprintdesign.prayerreminder.alarm.ReminderPayload
 import com.blueprintdesign.prayerreminder.common.Formatting
-import com.blueprintdesign.prayerreminder.common.labelRes
+import com.blueprintdesign.prayerreminder.common.labelResOn
 import com.blueprintdesign.prayerreminder.common.withAppLanguage
 import com.blueprintdesign.prayerreminder.domain.model.AppSettings
 import com.blueprintdesign.prayerreminder.domain.model.ReminderKind
@@ -35,7 +35,7 @@ class ReminderNotifications @Inject constructor(
     fun build(payload: ReminderPayload, plan: AlertPlan, settings: AppSettings, playedByApp: Boolean): Notification {
         val context = appContext.withAppLanguage(settings.languageTag)
         val digits = settings.arabicDigits
-        val prayerName = context.getString(payload.prayer.labelRes)
+        val prayerName = context.getString(payload.prayer.labelResOn(payload.prayerDateTime.toLocalDate()))
         val time = Formatting.time(context, payload.prayerDateTime, digits)
         val minutesBefore = payload.minutesBefore
 

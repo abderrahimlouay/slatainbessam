@@ -50,6 +50,11 @@ android {
         buildConfig = true
     }
 
+    bundle {
+        // The in-app language picker needs every language present on every device.
+        language { enableSplit = false }
+    }
+
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
@@ -60,6 +65,8 @@ android {
         checkDependencies = false
         // New library versions are released constantly; this check is noise for a pinned catalog.
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
+        // targetSdk 35 is a deliberate project requirement (see README, "Target SDK").
+        disable += "OldTargetApi"
     }
 }
 

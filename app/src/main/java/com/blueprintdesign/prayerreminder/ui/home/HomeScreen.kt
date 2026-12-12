@@ -39,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -49,6 +50,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.blueprintdesign.prayerreminder.R
 import com.blueprintdesign.prayerreminder.common.Formatting
 import com.blueprintdesign.prayerreminder.common.labelRes
+import com.blueprintdesign.prayerreminder.common.labelResOn
 import com.blueprintdesign.prayerreminder.domain.model.Prayer
 import com.blueprintdesign.prayerreminder.ui.components.HeroCard
 import com.blueprintdesign.prayerreminder.ui.components.PrayerRow
@@ -106,15 +108,16 @@ fun HomeScreen(
             return@Scaffold
         }
         val context = LocalContext.current
+        val resources = LocalResources.current
         val arabic = LocalArabicDigits.current
         val locale = LocalConfiguration.current.locales[0]
-        val nextName = stringResource(ui.nextPrayer.labelRes)
+        val nextName = stringResource(ui.nextPrayer.labelResOn(ui.nextTime.toLocalDate()))
         val remaining = ui.remaining
         val countdownCd = stringResource(
             R.string.home_countdown_cd,
             nextName,
             formatNumber(remaining.toHours().toInt()),
-            formatNumber(remaining.toMinutesPart()),
+            formatNumber((remaining.toMinutes() % 60).toInt()),
         )
 
         LazyColumn(
@@ -154,7 +157,7 @@ fun HomeScreen(
             items(Prayer.entries, key = { it.name }) { prayer ->
                 val config = ui.settings.config(prayer)
                 val time = ui.today[prayer]
-                val name = stringResource(prayer.labelRes)
+                val name = stringResource(prayer.labelResOn(ui.today.date))
                 PrayerRow(
                     name = name,
                     time = formatTime(time),
@@ -168,7 +171,7 @@ fun HomeScreen(
                         viewModel.cycleMode(prayer)
                         scope.launch {
                             snackbar.currentSnackbarData?.dismiss()
-                            snackbar.showSnackbar(context.getString(R.string.home_mode_changed, name, context.getString(newMode.labelRes)))
+                            snackbar.showSnackbar(resources.getString(R.string.home_mode_changed, name, resources.getString(newMode.labelRes)))
                         }
                     },
                 )

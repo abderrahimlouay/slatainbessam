@@ -38,6 +38,8 @@ class SystemEventsReceiver : BroadcastReceiver() {
     }
 
     private companion object {
+        // Comparing against the API 31 action string is harmless on older releases: it is simply never sent.
+        @android.annotation.SuppressLint("InlinedApi")
         val HANDLED_ACTIONS = setOf(
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_TIMEZONE_CHANGED,
