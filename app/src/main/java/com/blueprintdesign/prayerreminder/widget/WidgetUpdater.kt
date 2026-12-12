@@ -6,7 +6,8 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import androidx.glance.appwidget.updateAll
+import androidx.glance.appwidget.GlanceAppWidgetManager
+import androidx.glance.appwidget.state.updateAppWidgetState
 import com.blueprintdesign.prayerreminder.data.SettingsRepository
 import com.blueprintdesign.prayerreminder.domain.calc.PrayerTimesCalculator
 import com.blueprintdesign.prayerreminder.domain.reminder.NextReminderFinder
@@ -32,7 +33,14 @@ class WidgetUpdater @Inject constructor(
         val ids = AppWidgetManager.getInstance(context)
             .getAppWidgetIds(ComponentName(context, PrayerWidgetReceiver::class.java))
         if (ids.isEmpty()) return
-        runCatching { PrayerWidget().updateAll(context) }
+        runCatching {
+            val stamp = clock.millis()
+            val widget = PrayerWidget()
+            GlanceAppWidgetManager(context).getGlanceIds(PrayerWidget::class.java).forEach { id ->
+                updateAppWidgetState(context, id) { it[REFRESH_STAMP] = stamp }
+                widget.update(context, id)
+            }
+        }
         scheduleRefreshAtNextPrayer(ids)
     }
 
@@ -51,12 +59,14 @@ class WidgetUpdater @Inject constructor(
             intent,
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
-        // RTC (not _WAKEUP): delivered at or after the time, whenever the device is awake anyway.
+        // RTC (not _WAKEUP): never wakes the phone, but delivered within a minute when it is awake.
+        // A plain set() lets Android defer it by up to an hour, leaving a past prayer on screen.
         context.getSystemService(AlarmManager::class.java)
-            .set(AlarmManager.RTC, nextTime.toInstant().toEpochMilli() + 1_000, pending)
+            .setWindow(AlarmManager.RTC, nextTime.toInstant().toEpochMilli() + 1_000, REFRESH_WINDOW_MS, pending)
     }
 
     private companion object {
         const val REQUEST_CODE = 50
+        const val REFRESH_WINDOW_MS = 60_000L
     }
 }
