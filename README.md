@@ -10,7 +10,7 @@ Available in Arabic, French and English, with full right-to-left support.
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. `./gradlew assembleRelease`, then install `app/build/outputs/apk/release/app-release.apk` on a phone and send a test reminder.
-3. `gh release create vX.Y.Z app-release.apk#PrayerReminder.apk` — keep the asset name `PrayerReminder.apk` so the page's download link always points to the latest version.
+3. Copy the APK to a file named exactly `PrayerReminder.apk`, then `gh release create vX.Y.Z PrayerReminder.apk`. The page links to `releases/latest/download/PrayerReminder.apk`, so the file name must stay the same.
 4. Update the version, size and SHA-256 shown in `docs/index.html`.
 
 ## Features
