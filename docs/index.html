@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0F5C4D">
 <meta property="og:title" content="Prayer Reminder — تذكير الصلاة">
 <meta property="og:description" content="Gentle, offline prayer reminders for Android.">
-<meta property="og:image" content="img/icon.png">
+<meta property="og:image" content="https://abderrahimlouay.github.io/slatainbessam/img/icon.png">
 <link rel="icon" href="img/favicon.png">
 <style>
   :root {
@@ -28,7 +28,7 @@
   /* Top bar */
   .bar { display: flex; justify-content: flex-end; padding: 14px 0; }
   .langs { display: inline-flex; gap: 4px; background: rgba(255,255,255,.12); border-radius: 999px; padding: 4px; }
-  .langs button { font: inherit; font-size: 14px; color: #fff; background: none; border: 0; border-radius: 999px; padding: 6px 14px; cursor: pointer; min-height: 36px; }
+  .langs button { font: inherit; font-size: 14px; color: #fff; background: none; border: 0; border-radius: 999px; padding: 0 16px; cursor: pointer; min-height: 48px; min-width: 48px; }
   .langs button[aria-pressed="true"] { background: #fff; color: var(--emerald-deep); font-weight: 600; }
 
   /* Hero */
@@ -42,10 +42,12 @@
   .brand .sub { color: var(--gold-soft); font-size: 15px; }
   h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.15; margin: 0 0 16px; letter-spacing: -.01em; }
   [dir="rtl"] h1 { letter-spacing: 0; line-height: 1.35; }
+  h1, h2, h3 { text-wrap: balance; }
   .lead { font-size: clamp(17px, 2.2vw, 20px); color: rgba(255,255,255,.88); margin: 0 0 28px; max-width: 34em; }
   .cta { display: inline-flex; align-items: center; gap: 12px; background: var(--gold); color: #1d1606; text-decoration: none; font-weight: 700; font-size: 18px; padding: 16px 28px; border-radius: 999px; box-shadow: 0 10px 28px rgba(0,0,0,.25); transition: transform .15s, background .15s; min-height: 56px; }
   .cta:hover { background: var(--gold-soft); transform: translateY(-1px); }
-  .cta:focus-visible, .langs button:focus-visible, .shots:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .cta:focus-visible, .langs button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .shots:focus-visible, footer a:focus-visible { outline: 3px solid var(--emerald); outline-offset: 3px; }
   .cta svg { width: 22px; height: 22px; flex: none; }
   .meta { margin-top: 14px; font-size: 14px; color: rgba(255,255,255,.75); }
   .meta span + span::before { content: "·"; margin: 0 8px; }
@@ -90,7 +92,8 @@
   .final p { color: rgba(255,255,255,.85); margin: 0 0 24px; }
 
   footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; }
+  footer a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 4px; }
 
   @media (max-width: 860px) {
     .hero-grid { grid-template-columns: 1fr; padding-bottom: 48px; }
@@ -100,6 +103,13 @@
   @media (max-width: 560px) {
     .features, .facts { grid-template-columns: 1fr; }
     section { padding: 48px 0; }
+    /* Compact feature cards: icon beside the title. */
+    .features { gap: 10px; }
+    .feature { display: grid; grid-template-columns: 36px 1fr; column-gap: 12px; padding: 16px; }
+    .feature .ico { width: 36px; height: 36px; border-radius: 10px; margin: 0; grid-row: span 2; }
+    .feature .ico svg { width: 20px; height: 20px; }
+    .feature h3 { font-size: 16.5px; margin: 6px 0 4px; }
+    .feature p { font-size: 15px; }
     .cta { width: 100%; justify-content: center; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
@@ -131,15 +141,29 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16"/></svg>
           <span data-t="download">Download for Android</span>
         </a>
-        <div class="meta"><span data-t="version">Version 1.0.0</span><span dir="ltr">3.8 MB</span><span data-t="requires">Android 8.0 or newer</span></div>
+        <div class="meta"><span data-t="version">Version 1.1.0</span><span><bdi dir="ltr">3.8 MB</bdi></span><span data-t="requires">Android 8.0 or newer</span></div>
       </div>
-      <div class="phone"><img id="heroShot" src="img/home-en.webp" alt="" width="540" height="1105"></div>
+      <div class="phone"><img id="heroShot" data-shot="home" src="img/home-en.webp" alt="Home screen in English: the next prayer, Dhuhr at 12:40, with a countdown for Aïn Bessem, above today’s prayer times." width="540" height="1105"></div>
     </div>
   </div>
 </header>
 
 <main>
   <section>
+    <div class="wrap">
+      <div class="kicker" data-t="shotsKicker">Screenshots</div>
+      <h2 data-t="shotsTitle">A look inside</h2>
+      <p class="intro" id="swipeHint" data-t="shotsIntro">Swipe to see more.</p>
+      <div class="shots" id="shots" tabindex="0" role="region" aria-label="Screenshots" data-t-aria="shotsAria">
+        <figure><img data-shot="home" src="img/home-en.webp" alt="Home screen in English: the next prayer, Dhuhr at 12:40, with a countdown for Aïn Bessem, above today’s prayer times." loading="lazy" width="540" height="1105"><figcaption data-t="s1">Today’s prayers</figcaption></figure>
+        <figure><img data-shot="other" src="img/home-ar.webp" alt="Home screen in Arabic: the next prayer, Dhuhr at 12:40, with a countdown, above today’s prayer times." loading="lazy" width="540" height="1105"><figcaption data-t="s2">In Arabic</figcaption></figure>
+        <figure><img data-shot="timetable" src="img/timetable-ar.webp" alt="Monthly timetable in Arabic for December 2026: one row per day with the times of Fajr, sunrise, Dhuhr, Asr and Maghrib; today is highlighted." loading="lazy" width="540" height="1105"><figcaption data-t="s3">Monthly timetable</figcaption></figure>
+        <figure><img data-shot="qibla" src="img/qibla-ar.webp" alt="Qibla compass in Arabic: the Qibla is 105° from north and Makkah is 3,860 km away, with a needle pointing the way." loading="lazy" width="540" height="1105"><figcaption data-t="s4">Qibla compass</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
     <div class="wrap">
       <div class="kicker" data-t="featKicker">Features</div>
       <h2 data-t="featTitle">Made for calm, reliable reminders</h2>
@@ -151,20 +175,6 @@
         <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></div><h3 data-t="f4t">Monthly timetable &amp; Hijri date</h3><p data-t="f4d">The whole month at a glance, with the Hijri date and a correction for local moon sighting.</p></div>
         <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div><h3 data-t="f5t">Qibla compass</h3><p data-t="f5d">The direction of the Qibla and the distance to Makkah, from your phone’s compass.</p></div>
         <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9h8M8 13h5"/></svg></div><h3 data-t="f6t">Countdown to the adhan &amp; iqama</h3><p data-t="f6d">The next prayer in your notifications and on a home-screen widget, with the time left until the adhan, then the iqama. In Arabic, French and English.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="kicker" data-t="shotsKicker">Screenshots</div>
-      <h2 data-t="shotsTitle">A look inside</h2>
-      <p class="intro" data-t="shotsIntro">Swipe to see more.</p>
-      <div class="shots" tabindex="0" aria-label="Screenshots">
-        <figure><img src="img/home-en.webp" alt="" loading="lazy" width="540" height="1105"><figcaption data-t="s1">Today’s prayers</figcaption></figure>
-        <figure><img src="img/home-ar.webp" alt="" loading="lazy" width="540" height="1105"><figcaption data-t="s2">In Arabic</figcaption></figure>
-        <figure><img src="img/timetable-ar.webp" alt="" loading="lazy" width="540" height="1105"><figcaption data-t="s3">Monthly timetable</figcaption></figure>
-        <figure><img src="img/qibla-ar.webp" alt="" loading="lazy" width="540" height="1105"><figcaption data-t="s4">Qibla compass</figcaption></figure>
       </div>
     </div>
   </section>
@@ -192,7 +202,7 @@
         <div class="fact"><h3 data-t="p1t">No account, no tracking</h3><p data-t="p1d">The app has no ads and no analytics, and never connects to the internet. Location is optional and only used to pick your city.</p></div>
         <div class="fact"><h3 data-t="p2t">Algerian calculation method</h3><p data-t="p2d">Times follow the Ministry of Religious Affairs convention (Fajr 18°, Isha 17°). Other methods and per-prayer corrections are available.</p></div>
         <div class="fact"><h3 data-t="p3t">Open source</h3><p><span data-t="p3d">The full source code is public.</span> <a href="https://github.com/abderrahimlouay/slatainbessam" data-t="p3l">View on GitHub</a></p></div>
-        <div class="fact"><h3 data-t="p4t">Verify your download</h3><p data-t="p4d">SHA-256 of PrayerReminder.apk (version 1.0.0):</p><code class="hash">8bdec40977d8a0b7490c0bf34f6d77d025da252890c332f61b111c0645ebae52</code></div>
+        <div class="fact"><h3 data-t="p4t">Verify your download</h3><p data-t="p4d">SHA-256 of PrayerReminder.apk (version 1.1.0):</p><code class="hash">6c91407267031cd55a6d7d44830b0cd5d672d2189e01e05e7cc5bed1c03aadd2</code></div>
       </div>
     </div>
   </section>
@@ -224,7 +234,7 @@
       appName: "Prayer Reminder", brandSub: "For Android · Free · No ads",
       heroTitle: "Never miss a prayer — gently.",
       heroLead: "A soft ring or a vibration at each prayer time, never an adhan. Prayer times are calculated on your phone for Aïn Bessem and every Algerian city, and work fully offline.",
-      download: "Download for Android", version: "Version 1.0.0", requires: "Android 8.0 or newer",
+      download: "Download for Android", version: "Version 1.1.0", requires: "Android 8.0 or newer",
       featKicker: "Features", featTitle: "Made for calm, reliable reminders",
       featIntro: "Everything works without an internet connection, and nothing about you ever leaves your phone.",
       f1t: "Your choice for each prayer", f1d: "Ring and vibrate, ring only, vibrate only, or silent. Pick a tone, a vibration and an early reminder 5–30 minutes before.",
@@ -234,7 +244,7 @@
       f5t: "Qibla compass", f5d: "The direction of the Qibla and the distance to Makkah, from your phone’s compass.",
       f6t: "Countdown to the adhan & iqama", f6d: "The next prayer in your notifications and on a home-screen widget, with the time left until the adhan, then the iqama. In Arabic, French and English.",
       shotsKicker: "Screenshots", shotsTitle: "A look inside", shotsIntro: "Swipe to see more.",
-      s1: "Today’s prayers", s2: "In Arabic", s3: "Monthly timetable", s4: "Qibla compass",
+      shotsAria: "Screenshots", s1: "Today’s prayers", s2: "In Arabic", s3: "Monthly timetable", s4: "Qibla compass",
       instKicker: "Install", instTitle: "How to install", instIntro: "The app is not on the Play Store yet, so Android asks for your permission once.",
       st1t: "Download the file", st1d: "Tap “Download for Android” above. Your browser saves PrayerReminder.apk.",
       st2t: "Open it", st2d: "Open the downloaded file from the notification or your Downloads folder.",
@@ -245,7 +255,7 @@
       p1t: "No account, no tracking", p1d: "The app has no ads and no analytics, and never connects to the internet. Location is optional and only used to pick your city.",
       p2t: "Algerian calculation method", p2d: "Times follow the Ministry of Religious Affairs convention (Fajr 18°, Isha 17°). Other methods and per-prayer corrections are available.",
       p3t: "Open source", p3d: "The full source code is public.", p3l: "View on GitHub",
-      p4t: "Verify your download", p4d: "SHA-256 of PrayerReminder.apk (version 1.0.0):",
+      p4t: "Verify your download", p4d: "SHA-256 of PrayerReminder.apk (version 1.1.0):",
       finalTitle: "Ready for your next prayer?", finalLead: "Free, offline, and installed in under a minute.",
       footer: "Prayer Reminder · Made in Aïn Bessem", allReleases: "All versions"
     },
@@ -254,7 +264,7 @@
       appName: "Rappel de prière", brandSub: "Pour Android · Gratuit · Sans publicité",
       heroTitle: "Ne manquez plus une prière, en douceur.",
       heroLead: "Une sonnerie douce ou une vibration à chaque prière, jamais d’adhan. Les horaires sont calculés sur votre téléphone pour Aïn Bessem et toutes les villes d’Algérie, entièrement hors ligne.",
-      download: "Télécharger pour Android", version: "Version 1.0.0", requires: "Android 8.0 ou plus récent",
+      download: "Télécharger pour Android", version: "Version 1.1.0", requires: "Android 8.0 ou plus récent",
       featKicker: "Fonctionnalités", featTitle: "Des rappels sereins et fiables",
       featIntro: "Tout fonctionne sans connexion Internet, et aucune donnée ne quitte votre téléphone.",
       f1t: "Un réglage par prière", f1d: "Sonnerie et vibration, sonnerie seule, vibration seule ou silencieux. Choisissez la tonalité, la vibration et un rappel 5 à 30 minutes avant.",
@@ -264,7 +274,7 @@
       f5t: "Boussole de la Qibla", f5d: "La direction de la Qibla et la distance jusqu’à La Mecque, grâce à la boussole du téléphone.",
       f6t: "Compte à rebours jusqu’à l’adhan et l’iqama", f6d: "La prochaine prière dans vos notifications et sur un widget, avec le temps restant avant l’adhan, puis l’iqama. En arabe, français et anglais.",
       shotsKicker: "Captures d’écran", shotsTitle: "Un aperçu", shotsIntro: "Faites défiler pour en voir plus.",
-      s1: "Les prières du jour", s2: "En arabe", s3: "Horaires du mois", s4: "Boussole de la Qibla",
+      shotsAria: "Captures d’écran", s1: "Les prières du jour", s2: "En arabe", s3: "Horaires du mois", s4: "Boussole de la Qibla",
       instKicker: "Installation", instTitle: "Comment l’installer", instIntro: "L’application n’est pas encore sur le Play Store : Android vous demandera une autorisation, une seule fois.",
       st1t: "Téléchargez le fichier", st1d: "Appuyez sur « Télécharger pour Android » ci-dessus. Votre navigateur enregistre PrayerReminder.apk.",
       st2t: "Ouvrez-le", st2d: "Ouvrez le fichier depuis la notification ou le dossier Téléchargements.",
@@ -275,42 +285,87 @@
       p1t: "Ni compte, ni pistage", p1d: "Aucune publicité, aucune statistique, aucune connexion Internet. La localisation est facultative et sert seulement à choisir votre ville.",
       p2t: "Méthode de calcul algérienne", p2d: "Horaires selon le ministère des Affaires religieuses (Fajr 18°, Icha 17°). D’autres méthodes et des corrections par prière sont disponibles.",
       p3t: "Code source ouvert", p3d: "Le code source complet est public.", p3l: "Voir sur GitHub",
-      p4t: "Vérifiez votre téléchargement", p4d: "SHA-256 de PrayerReminder.apk (version 1.0.0) :",
+      p4t: "Vérifiez votre téléchargement", p4d: "SHA-256 de PrayerReminder.apk (version 1.1.0) :",
       finalTitle: "Prêt pour votre prochaine prière ?", finalLead: "Gratuit, hors ligne, installé en moins d’une minute.",
       footer: "Rappel de prière · Fait à Aïn Bessem", allReleases: "Toutes les versions"
     },
     ar: {
-      title: "تذكير الصلاة — تحميل لأندرويد",
-      appName: "تذكير الصلاة", brandSub: "لأندرويد · مجاني · بدون إعلانات",
-      heroTitle: "لا تفوّت صلاة، بلطف.",
-      heroLead: "رنّة هادئة أو اهتزاز عند كل صلاة، دون أذان أبدًا. تُحسب المواقيت على هاتفك لعين بسام ولكل مدن الجزائر، وتعمل دون إنترنت.",
-      download: "حمّل لأندرويد", version: "الإصدار 1.0.0", requires: "أندرويد 8.0 أو أحدث",
+      title: "تذكير الصلاة — تحميل التطبيق لأندرويد",
+      appName: "تذكير الصلاة", brandSub: "لأندرويد · مجاني · بلا إعلانات",
+      heroTitle: "تذكير لطيف، فلا تفوتك صلاة.",
+      heroLead: "رنّة هادئة أو اهتزاز عند دخول وقت كل صلاة، من غير صوت أذان. تُحسب المواقيت على هاتفك لعين بسام ولجميع مدن الجزائر، دون الحاجة إلى الإنترنت.",
+      download: "حمّل التطبيق لأندرويد", version: "الإصدار 1.1.0", requires: "أندرويد 8.0 أو أحدث",
       featKicker: "المزايا", featTitle: "تذكيرات هادئة وموثوقة",
-      featIntro: "كل شيء يعمل دون اتصال بالإنترنت، ولا تغادر أي معلومة عنك هاتفك.",
-      f1t: "اختيارك لكل صلاة", f1d: "رنين واهتزاز، أو رنين فقط، أو اهتزاز فقط، أو صامت. اختر النغمة والاهتزاز وتذكيرًا مسبقًا قبل 5 إلى 30 دقيقة.",
-      f2t: "في الدقيقة تمامًا", f2d: "منبّهات دقيقة تعمل حتى والهاتف في وضع السكون. قائمة تحقق وتذكير تجريبي يضمنان عملها على هاتفك.",
-      f3t: "الجمعة ووضع «عدم الإزعاج»", f3d: "يصبح الظهر «الجمعة» يوم الجمعة، مع خيار الصمت حتى صلاتها. ويُحترم وضع «عدم الإزعاج» ما لم تختر غير ذلك.",
-      f4t: "مواقيت الشهر والتاريخ الهجري", f4d: "الشهر كاملًا في لمحة، مع التاريخ الهجري وتعديل حسب رؤية الهلال المحلية.",
-      f5t: "بوصلة القبلة", f5d: "اتجاه القبلة والمسافة إلى مكة المكرمة، عبر بوصلة هاتفك.",
-      f6t: "عدّ تنازلي للأذان والإقامة", f6d: "الصلاة القادمة في الإشعارات وعلى أداة الشاشة الرئيسية، مع الوقت المتبقي حتى الأذان ثم الإقامة. بالعربية والفرنسية والإنجليزية.",
-      shotsKicker: "لقطات الشاشة", shotsTitle: "نظرة من الداخل", shotsIntro: "اسحب لرؤية المزيد.",
-      s1: "صلوات اليوم", s2: "بالعربية", s3: "مواقيت الشهر", s4: "بوصلة القبلة",
-      instKicker: "التثبيت", instTitle: "طريقة التثبيت", instIntro: "التطبيق ليس على متجر Play بعد، لذا يطلب أندرويد إذنك مرة واحدة.",
-      st1t: "حمّل الملف", st1d: "اضغط «حمّل لأندرويد» في الأعلى، فيحفظ المتصفح الملف PrayerReminder.apk.",
-      st2t: "افتحه", st2d: "افتح الملف من الإشعار أو من مجلد التنزيلات.",
-      st3t: "اسمح بالتثبيت", st3d: "إذا قال أندرويد إن المتصفح لا يمكنه تثبيت التطبيقات، اضغط «الإعدادات» وفعّل «السماح من هذا المصدر» ثم ارجع.",
-      st4t: "ثبّت وافتح", st4d: "اضغط «تثبيت» ثم «فتح». يرشدك التطبيق إلى الأذونات الثلاثة التي يحتاجها.",
-      instNote: "نصيحة: في التطبيق، افتح الإعدادات ‹ «اجعل التذكيرات موثوقة» وأرسل لنفسك تذكيرًا تجريبيًا. على هواتف شاومي وهواوي وسامسونج وأوبو وفيفو، اتبع نصيحة البطارية المعروضة هناك.",
-      trustKicker: "معلومات مفيدة", trustTitle: "خاص، دون إنترنت، ومفتوح المصدر",
-      p1t: "بلا حساب ولا تتبّع", p1d: "لا إعلانات ولا إحصاءات، ولا يتصل التطبيق بالإنترنت أبدًا. الموقع اختياري ويُستخدم فقط لاختيار مدينتك.",
-      p2t: "طريقة الحساب الجزائرية", p2d: "المواقيت وفق وزارة الشؤون الدينية (الفجر 18°، العشاء 17°). تتوفر طرق أخرى وتعديل لكل صلاة.",
-      p3t: "مفتوح المصدر", p3d: "الشيفرة المصدرية كاملة متاحة للجميع.", p3l: "عرض على GitHub",
-      p4t: "تحقّق من الملف", p4d: "بصمة SHA-256 للملف PrayerReminder.apk (الإصدار 1.0.0):",
-      finalTitle: "مستعد لصلاتك القادمة؟", finalLead: "مجاني، دون إنترنت، ويُثبَّت في أقل من دقيقة.",
-      footer: "تذكير الصلاة · صُنع في عين بسام", allReleases: "كل الإصدارات"
+      featIntro: "يعمل كل شيء دون اتصال بالإنترنت، ولا تغادر بياناتك هاتفك.",
+      f1t: "ضبط خاص بكل صلاة", f1d: "رنين واهتزاز، أو رنين فقط، أو اهتزاز فقط، أو وضع صامت. اختر النغمة ونمط الاهتزاز، وتذكيرًا يسبق الوقت بمدة من 5 إلى 30 دقيقة.",
+      f2t: "في الوقت المحدد تمامًا", f2d: "منبّهات دقيقة تعمل حتى والهاتف في وضع السكون، مع قائمة تحقّق وتذكير تجريبي للتأكد من عملها على هاتفك.",
+      f3t: "الجمعة ووضع «عدم الإزعاج»", f3d: "تحلّ صلاة الجمعة محلّ الظهر يوم الجمعة، مع خيار إبقاء التذكيرات صامتة حتى موعدها. ويُحترَم وضع «عدم الإزعاج» ما لم تختر غير ذلك.",
+      f4t: "مواقيت الشهر والتاريخ الهجري", f4d: "مواقيت الشهر كاملًا في نظرة واحدة، مع التاريخ الهجري وإمكانية تعديله وفق رؤية الهلال محليًا.",
+      f5t: "بوصلة القبلة", f5d: "اتجاه القبلة والمسافة إلى مكة المكرمة، باستخدام بوصلة هاتفك.",
+      f6t: "العدّ التنازلي للأذان والإقامة", f6d: "تظهر الصلاة القادمة في الإشعارات وعلى أداة الشاشة الرئيسية، مع الوقت المتبقي حتى الأذان ثم حتى الإقامة. والتطبيق متوفر بالعربية والفرنسية والإنجليزية.",
+      shotsKicker: "لقطات الشاشة", shotsTitle: "جولة في التطبيق", shotsIntro: "اسحب لرؤية المزيد.",
+      shotsAria: "لقطات الشاشة", s1: "صلوات اليوم", s2: "بالإنجليزية أيضًا", s3: "مواقيت الشهر", s4: "بوصلة القبلة",
+      instKicker: "التثبيت", instTitle: "طريقة التثبيت", instIntro: "التطبيق غير متوفر على متجر \u2066Google Play\u2069 بعد، لذا سيطلب أندرويد إذنك مرة واحدة.",
+      st1t: "حمّل الملف", st1d: "اضغط زر «حمّل التطبيق لأندرويد» في الأعلى، وسيحفظ المتصفح الملف \u2066PrayerReminder.apk\u2069.",
+      st2t: "افتح الملف", st2d: "افتحه من إشعار التنزيل أو من مجلد «التنزيلات».",
+      st3t: "اسمح بالتثبيت", st3d: "إذا ظهرت رسالة تفيد بأن المتصفح غير مسموح له بتثبيت التطبيقات، فاضغط «الإعدادات» وفعّل «السماح من هذا المصدر»، ثم ارجع.",
+      st4t: "ثبّت وافتح", st4d: "اضغط «تثبيت» ثم «فتح»، وسيرشدك التطبيق إلى منح الأذونات الثلاثة التي يحتاج إليها.",
+      instNote: "نصيحة: افتح في التطبيق «الإعدادات» ثم «اجعل التذكيرات موثوقة»، وأرسل لنفسك تذكيرًا تجريبيًا. وإن كان هاتفك من شاومي أو هواوي أو سامسونج أو أوبو أو فيفو، فاتبع نصيحة البطارية المعروضة هناك.",
+      trustKicker: "معلومات مفيدة", trustTitle: "يحفظ خصوصيتك، يعمل دون إنترنت، ومفتوح المصدر",
+      p1t: "بلا حساب ولا تتبّع", p1d: "لا إعلانات ولا إحصاءات، ولا يتصل التطبيق بالإنترنت أبدًا. أما الموقع الجغرافي فاختياري، ولا يُستخدم إلا لتحديد مدينتك.",
+      p2t: "طريقة الحساب الجزائرية", p2d: "تُحسب المواقيت وفق ما تعتمده وزارة الشؤون الدينية والأوقاف (الفجر 18°، العشاء 17°)، وتتوفر طرق حساب أخرى وتعديل يدوي لكل صلاة.",
+      p3t: "مفتوح المصدر", p3d: "الشيفرة المصدرية متاحة كاملةً للجميع.", p3l: "عرض على GitHub",
+      p4t: "تحقّق من سلامة الملف", p4d: "بصمة \u2066SHA-256\u2069 للملف \u2066PrayerReminder.apk\u2069 (الإصدار 1.1.0):",
+      finalTitle: "استعدّ لصلاتك القادمة", finalLead: "مجاني، يعمل دون إنترنت، ويُثبَّت في أقل من دقيقة.",
+      footer: "تذكير الصلاة · صُنع في عين بسام", allReleases: "جميع الإصدارات"
     }
   };
-  var heroShot = { en: "img/home-en.webp", fr: "img/home-en.webp", ar: "img/home-ar.webp" };
+  // Screenshot files that exist in img/. A slot shows the selected language's file when it exists,
+  // otherwise the first available fallback. Add a file here once it is captured (e.g. "home-fr").
+  var AVAILABLE = ["home-en", "home-ar", "timetable-ar", "qibla-ar"];
+  var FALLBACK = ["en", "ar"];
+  function pick(base, lang) {
+    var order = [lang].concat(FALLBACK);
+    for (var i = 0; i < order.length; i++) {
+      if (AVAILABLE.indexOf(base + "-" + order[i]) >= 0) return base + "-" + order[i];
+    }
+    return null;
+  }
+  // "other" shows the app in a second language: Arabic on the English/French page, English on the Arabic one.
+  function fileFor(slot, lang) {
+    if (slot === "other") return lang === "ar" ? pick("home", "en") : pick("home", "ar");
+    return pick(slot, lang);
+  }
+  // Alt text describes the image actually shown, including its language.
+  var ALT = {
+    en: {
+      "home-en": "Home screen in English: the next prayer, Dhuhr at 12:40, with a countdown for Aïn Bessem, above today’s prayer times.",
+      "home-ar": "Home screen in Arabic: the next prayer, Dhuhr at 12:40, with a countdown, above today’s prayer times.",
+      "timetable-ar": "Monthly timetable in Arabic for December 2026: one row per day with the times of Fajr, sunrise, Dhuhr, Asr and Maghrib; today is highlighted.",
+      "qibla-ar": "Qibla compass in Arabic: the Qibla is 105° from north and Makkah is 3,860 km away, with a needle pointing the way."
+    },
+    fr: {
+      "home-en": "Écran d’accueil en anglais : la prochaine prière, Dhohr à 12:40, avec un compte à rebours pour Aïn Bessem, au-dessus des horaires du jour.",
+      "home-ar": "Écran d’accueil en arabe : la prochaine prière, Dhohr à 12:40, avec un compte à rebours, au-dessus des horaires du jour.",
+      "timetable-ar": "Horaires du mois de décembre 2026, en arabe : une ligne par jour avec Fajr, lever du soleil, Dhohr, Asr et Maghrib ; le jour actuel est mis en évidence.",
+      "qibla-ar": "Boussole de la Qibla, en arabe : la Qibla est à 105° du nord et La Mecque à 3 860 km, avec une aiguille indiquant la direction."
+    },
+    ar: {
+      "home-en": "الشاشة الرئيسية بالإنجليزية: الصلاة القادمة هي الظهر على الساعة 12:40 مع عدّ تنازلي لعين بسام، وتحتها مواقيت صلوات اليوم.",
+      "home-ar": "الشاشة الرئيسية: الصلاة القادمة هي الظهر على الساعة 12:40 مع عدّ تنازلي، وتحتها مواقيت صلوات اليوم.",
+      "timetable-ar": "مواقيت شهر ديسمبر 2026: صفّ لكل يوم فيه أوقات الفجر والشروق والظهر والعصر والمغرب، مع إبراز اليوم الحالي.",
+      "qibla-ar": "بوصلة القبلة: القبلة على 105° من الشمال، والمسافة إلى مكة المكرمة 3860 كم، مع مؤشّر يدلّ على الاتجاه."
+    }
+  };
+
+  var shotsEl = document.getElementById("shots");
+  var hintEl = document.getElementById("swipeHint");
+  // Hide "Swipe to see more" (and the keyboard stop) when every screenshot already fits.
+  function updateSwipeHint() {
+    var scrolls = shotsEl.scrollWidth > shotsEl.clientWidth + 1;
+    hintEl.hidden = !scrolls;
+    if (scrolls) shotsEl.setAttribute("tabindex", "0"); else shotsEl.removeAttribute("tabindex");
+  }
 
   function apply(lang) {
     var t = T[lang] || T.en;
@@ -321,7 +376,17 @@
       var v = t[el.getAttribute("data-t")];
       if (v != null) el.textContent = v;
     });
-    document.getElementById("heroShot").src = heroShot[lang];
+    document.querySelectorAll("[data-t-aria]").forEach(function (el) {
+      var v = t[el.getAttribute("data-t-aria")];
+      if (v != null) el.setAttribute("aria-label", v);
+    });
+    document.querySelectorAll("img[data-shot]").forEach(function (img) {
+      var file = fileFor(img.getAttribute("data-shot"), lang);
+      if (!file) return;
+      var src = "img/" + file + ".webp";
+      if (img.getAttribute("src") !== src) img.setAttribute("src", src);
+      img.alt = (ALT[lang] || ALT.en)[file] || "";
+    });
     document.querySelectorAll(".langs button").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
     });
@@ -333,6 +398,9 @@
   var nav = (navigator.languages || [navigator.language || "en"]).map(function (l) { return l.slice(0, 2); });
   var initial = saved || nav.find(function (l) { return T[l]; }) || "ar";
   apply(initial);
+  updateSwipeHint();
+  window.addEventListener("resize", updateSwipeHint);
+  if (window.ResizeObserver) new ResizeObserver(updateSwipeHint).observe(shotsEl);
 
   document.querySelectorAll(".langs button").forEach(function (b) {
     b.addEventListener("click", function () { apply(b.getAttribute("data-lang")); });
