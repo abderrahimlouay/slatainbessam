@@ -4,6 +4,15 @@ An offline Android app that reminds you of the five daily prayers with a short t
 
 Available in Arabic, French and English, with full right-to-left support.
 
+**Download:** https://abderrahimlouay.github.io/slatainbessam/ (Android 8.0+). The page lives in `docs/` and is served by GitHub Pages; the APK is attached to each [GitHub Release](https://github.com/abderrahimlouay/slatainbessam/releases) as `PrayerReminder.apk`.
+
+### Publishing a new version
+
+1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
+2. `./gradlew assembleRelease`, then install `app/build/outputs/apk/release/app-release.apk` on a phone and send a test reminder.
+3. `gh release create vX.Y.Z app-release.apk#PrayerReminder.apk` — keep the asset name `PrayerReminder.apk` so the page's download link always points to the latest version.
+4. Update the version, size and SHA-256 shown in `docs/index.html`.
+
 ## Features
 
 - **Offline prayer times** computed on the device with the [Adhan](https://github.com/batoulapps/adhan-java) library. No network access.
