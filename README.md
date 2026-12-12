@@ -38,7 +38,20 @@ Available in Arabic, French and English, with full right-to-left support.
 ./gradlew bundleRelease            # Play Store bundle
 ```
 
-`assembleRelease` signs with the debug key so the APK installs out of the box. Set up your own `signingConfig` in `app/build.gradle.kts` before publishing.
+### Release signing
+
+Release builds are signed with the key named in `keystore.properties` at the project root. That file and the keystore are **not** in git:
+
+```properties
+storeFile=/absolute/path/to/prayerreminder-release.jks
+storePassword=…
+keyAlias=prayerreminder
+keyPassword=…
+```
+
+Keep a backup of the keystore and its password somewhere safe. Without them you can never publish an update that installs over existing copies. If `keystore.properties` is missing, `assembleRelease` falls back to the debug key; never publish such an APK.
+
+Always test the **release** APK on a device before publishing: R8 minification can break things the debug build never shows.
 
 ## Tests and checks
 
