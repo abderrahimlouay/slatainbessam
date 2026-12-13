@@ -4,14 +4,14 @@ An offline Android app that reminds you of the five daily prayers with a short t
 
 Available in Arabic, French and English, with full right-to-left support.
 
-**Download:** https://abderrahimlouay.github.io/slatainbessam/ (Android 8.0+). The page lives in `docs/` and is served by GitHub Pages; the APK is attached to each [GitHub Release](https://github.com/abderrahimlouay/slatainbessam/releases) as `PrayerReminder.apk`.
+**Download:** https://abderrahimlouay.github.io/slatainbessam/ (Android 8.0+). The page lives in `docs/` and is served by GitHub Pages; the APK is attached to each [GitHub Release](https://github.com/abderrahimlouay/slatainbessam/releases) as `PrayerReminder-X.Y.Z.apk` (and as `PrayerReminder.apk`, for older links to `releases/latest`).
 
 ### Publishing a new version
 
 1. Bump `versionCode` and `versionName` in `app/build.gradle.kts`.
 2. `./gradlew assembleRelease`, then install `app/build/outputs/apk/release/app-release.apk` on a phone and send a test reminder.
-3. Copy the APK to a file named exactly `PrayerReminder.apk`, then `gh release create vX.Y.Z PrayerReminder.apk`. The page links to `releases/latest/download/PrayerReminder.apk`, so the file name must stay the same.
-4. Update the version, size and SHA-256 shown in `docs/index.html`.
+3. Copy the APK to two files, `PrayerReminder-X.Y.Z.apk` and `PrayerReminder.apk`, then `gh release create vX.Y.Z PrayerReminder-X.Y.Z.apk PrayerReminder.apk`.
+4. In `docs/index.html`, update the version, size and SHA-256, and replace every `1.1.0` (the download links and file names included) with the new version. The page links to the exact versioned file, so a phone can never open an older `PrayerReminder.apk` left in Downloads, and the download always matches the checksum shown.
 
 ## Features
 
